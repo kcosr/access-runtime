@@ -16,15 +16,15 @@ name = "process_signer"
 path = "tests/process_signer.rs"
 
 [dependencies]
-access-identity = { path = "../../../crates/access-identity", version = "=0.4.1" }
-access-tls-trust = { path = "../../../crates/access-tls-trust", version = "=0.4.1", features = ["conformance-fixtures"] }
+access-identity = { path = "../../../crates/access-identity", version = "=0.4.2" }
+access-tls-trust = { path = "../../../crates/access-tls-trust", version = "=0.4.2", features = ["conformance-fixtures"] }
 base64 = "=0.22.1"
 bytes = "=1.12.1"
-credential-core = { path = "../../../crates/credential-core", version = "=0.4.1" }
-http-access-mitm = { path = "../../../crates/http-access-mitm", version = "=0.4.1" }
-http-access-runtime = { path = "../../../crates/http-access-runtime", version = "=0.4.1" }
-http-access-types = { path = "../../../crates/http-access-types", version = "=0.4.1" }
-http-access-url = { path = "../../../crates/http-access-url", version = "=0.4.1" }
+credential-core = { path = "../../../crates/credential-core", version = "=0.4.2" }
+http-access-mitm = { path = "../../../crates/http-access-mitm", version = "=0.4.2" }
+http-access-runtime = { path = "../../../crates/http-access-runtime", version = "=0.4.2" }
+http-access-types = { path = "../../../crates/http-access-types", version = "=0.4.2" }
+http-access-url = { path = "../../../crates/http-access-url", version = "=0.4.2" }
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa", "pem", "pkcs8", "std"] }
 rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
 tokio = { version = "=1.54.1", features = ["io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "time"] }

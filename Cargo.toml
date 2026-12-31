@@ -33,7 +33,7 @@ h2 = { path = "third_party/h2" }
 hyper = { path = "third_party/hyper" }
 
 [workspace.package]
-version = "0.4.1"
+version = "0.4.2"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -41,37 +41,37 @@ repository = "https://github.com/kcosr/access-runtime"
 publish = false
 
 [workspace.dependencies]
-access-async-contracts = { path = "crates/access-async-contracts", version = "=0.4.1" }
-access-execution-context = { path = "crates/access-execution-context", version = "=0.4.1" }
-access-flow = { path = "crates/access-flow", version = "=0.4.1" }
-access-flow-conformance = { path = "crates/access-flow-conformance", version = "=0.4.1" }
-access-flow-relay = { path = "crates/access-flow-relay", version = "=0.4.1" }
-access-flow-tls = { path = "crates/access-flow-tls", version = "=0.4.1" }
-access-flow-unix = { path = "crates/access-flow-unix", version = "=0.4.1" }
-access-identity = { path = "crates/access-identity", version = "=0.4.1" }
-access-processor-conformance = { path = "crates/access-processor-conformance", version = "=0.4.1" }
-access-processor-protocol = { path = "crates/access-processor-protocol", version = "=0.4.1" }
-access-processor-sdk = { path = "crates/access-processor-sdk", version = "=0.4.1" }
-access-rpc-framing = { path = "crates/access-rpc-framing", version = "=0.4.1" }
-access-rpc-session = { path = "crates/access-rpc-session", version = "=0.4.1" }
-access-tls-trust = { path = "crates/access-tls-trust", version = "=0.4.1" }
+access-async-contracts = { path = "crates/access-async-contracts", version = "=0.4.2" }
+access-execution-context = { path = "crates/access-execution-context", version = "=0.4.2" }
+access-flow = { path = "crates/access-flow", version = "=0.4.2" }
+access-flow-conformance = { path = "crates/access-flow-conformance", version = "=0.4.2" }
+access-flow-relay = { path = "crates/access-flow-relay", version = "=0.4.2" }
+access-flow-tls = { path = "crates/access-flow-tls", version = "=0.4.2" }
+access-flow-unix = { path = "crates/access-flow-unix", version = "=0.4.2" }
+access-identity = { path = "crates/access-identity", version = "=0.4.2" }
+access-processor-conformance = { path = "crates/access-processor-conformance", version = "=0.4.2" }
+access-processor-protocol = { path = "crates/access-processor-protocol", version = "=0.4.2" }
+access-processor-sdk = { path = "crates/access-processor-sdk", version = "=0.4.2" }
+access-rpc-framing = { path = "crates/access-rpc-framing", version = "=0.4.2" }
+access-rpc-session = { path = "crates/access-rpc-session", version = "=0.4.2" }
+access-tls-trust = { path = "crates/access-tls-trust", version = "=0.4.2" }
 allocator-api2 = "=0.2.21"
 base64 = "0.22"
 bytes = "=1.12.1"
-credential-core = { path = "crates/credential-core", version = "=0.4.1" }
+credential-core = { path = "crates/credential-core", version = "=0.4.2" }
 crc32fast = "=1.5.0"
 flate2 = { version = "=1.1.9", default-features = false, features = ["rust_backend"] }
 http = "=1.4.2"
 http-body = "=1.0.1"
 http-body-util = { version = "=0.1.3", default-features = false, features = ["channel"] }
 httparse = "=1.10.1"
-http-access-conformance = { path = "crates/http-access-conformance", version = "=0.4.1" }
-http-access-mitm = { path = "crates/http-access-mitm", version = "=0.4.1" }
-http-access-policy-acl = { path = "crates/http-access-policy-acl", version = "=0.4.1" }
-http-access-redaction = { path = "crates/http-access-redaction", version = "=0.4.1" }
-http-access-runtime = { path = "crates/http-access-runtime", version = "=0.4.1" }
-http-access-types = { path = "crates/http-access-types", version = "=0.4.1" }
-http-access-url = { path = "crates/http-access-url", version = "=0.4.1" }
+http-access-conformance = { path = "crates/http-access-conformance", version = "=0.4.2" }
+http-access-mitm = { path = "crates/http-access-mitm", version = "=0.4.2" }
+http-access-policy-acl = { path = "crates/http-access-policy-acl", version = "=0.4.2" }
+http-access-redaction = { path = "crates/http-access-redaction", version = "=0.4.2" }
+http-access-runtime = { path = "crates/http-access-runtime", version = "=0.4.2" }
+http-access-types = { path = "crates/http-access-types", version = "=0.4.2" }
+http-access-url = { path = "crates/http-access-url", version = "=0.4.2" }
 idna = "1.1"
 if-addrs = { version = "=0.15.0", features = ["link-local"] }
 h2 = "=0.4.16"

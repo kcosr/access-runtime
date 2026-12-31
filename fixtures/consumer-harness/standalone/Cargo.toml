@@ -12,15 +12,15 @@ name = "standalone_embedding"
 path = "tests/standalone_embedding.rs"
 
 [dependencies]
-access-async-contracts = { path = "../../../crates/access-async-contracts", version = "=0.4.1" }
-access-flow = { path = "../../../crates/access-flow", version = "=0.4.1" }
-access-identity = { path = "../../../crates/access-identity", version = "=0.4.1" }
-access-tls-trust = { path = "../../../crates/access-tls-trust", version = "=0.4.1", features = ["conformance-fixtures"] }
+access-async-contracts = { path = "../../../crates/access-async-contracts", version = "=0.4.2" }
+access-flow = { path = "../../../crates/access-flow", version = "=0.4.2" }
+access-identity = { path = "../../../crates/access-identity", version = "=0.4.2" }
+access-tls-trust = { path = "../../../crates/access-tls-trust", version = "=0.4.2", features = ["conformance-fixtures"] }
 base64 = "=0.22.1"
-credential-core = { path = "../../../crates/credential-core", version = "=0.4.1" }
-http-access-mitm = { path = "../../../crates/http-access-mitm", version = "=0.4.1" }
-http-access-runtime = { path = "../../../crates/http-access-runtime", version = "=0.4.1" }
-http-access-types = { path = "../../../crates/http-access-types", version = "=0.4.1" }
+credential-core = { path = "../../../crates/credential-core", version = "=0.4.2" }
+http-access-mitm = { path = "../../../crates/http-access-mitm", version = "=0.4.2" }
+http-access-runtime = { path = "../../../crates/http-access-runtime", version = "=0.4.2" }
+http-access-types = { path = "../../../crates/http-access-types", version = "=0.4.2" }
 rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
 tokio = { version = "=1.54.1", features = ["io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "time"] }
 tokio-rustls = { version = "=0.26.4", default-features = false, features = ["ring", "tls12"] }
