@@ -1,0 +1,339 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "gzip-single-member",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip",
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "x-gzip-alias",
+      "content_encoding": [
+        "x-gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "deflate-zlib-wrapped",
+      "content_encoding": [
+        "deflate"
+      ],
+      "enabled_codings": [
+        "gzip",
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "789CAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA050090ED0A25",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "chained-deflate-then-gzip",
+      "content_encoding": [
+        "deflate",
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip",
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB98B33AEC94AFAE9E9F8F7FE8A6202F4FDF73FE9EBE811E67B54FEAAC0C59C5CA30E12D972A004B43B83D24000000",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "identity-only-declaration",
+      "content_encoding": [
+        "identity"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "7B226D657373616765223A226465636F64656420656E74697479227D",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "no-declaration-copies-identity",
+      "content_encoding": [],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 28,
+      "input": "7B226D657373616765223A226465636F64656420656E74697479227D",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "decoded-limit-exact",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 28,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "decoded-limit-exceeded-by-one",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 27,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "decoded_too_large"
+      }
+    },
+    {
+      "id": "decompression-bomb-rejected",
+      "content_encoding": [
+        "deflate"
+      ],
+      "enabled_codings": [
+        "deflate"
+      ],
+      "decoded_limit": 65536,
+      "input": "789CEDC13101000000C2A0F54F6D085FA000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003E0300F00001",
+      "expected": {
+        "outcome": "rejected",
+        "error": "decoded_too_large"
+      }
+    },
+    {
+      "id": "raw-deflate-is-malformed",
+      "content_encoding": [
+        "deflate"
+      ],
+      "enabled_codings": [
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "AB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA0500",
+      "expected": {
+        "outcome": "rejected",
+        "error": "malformed"
+      }
+    },
+    {
+      "id": "gzip-crc-mismatch",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA0500D1A0F0511C000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "malformed"
+      }
+    },
+    {
+      "id": "gzip-truncated",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56",
+      "expected": {
+        "outcome": "rejected",
+        "error": "malformed"
+      }
+    },
+    {
+      "id": "gzip-trailing-garbage",
+      "content_encoding": [
+        "gzip"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C00000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "malformed"
+      }
+    },
+    {
+      "id": "deflate-disabled",
+      "content_encoding": [
+        "deflate"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "789CAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA050090ED0A25",
+      "expected": {
+        "outcome": "rejected",
+        "error": "decoder_disabled"
+      }
+    },
+    {
+      "id": "brotli-unsupported",
+      "content_encoding": [
+        "br"
+      ],
+      "enabled_codings": [
+        "gzip",
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "0B0080",
+      "expected": {
+        "outcome": "rejected",
+        "error": "unsupported_coding"
+      }
+    },
+    {
+      "id": "zstd-disabled",
+      "content_encoding": [
+        "zstd"
+      ],
+      "enabled_codings": [
+        "gzip",
+        "deflate"
+      ],
+      "decoded_limit": 4096,
+      "input": "28B52FFD",
+      "expected": {
+        "outcome": "rejected",
+        "error": "decoder_disabled"
+      }
+    },
+    {
+      "id": "unknown-coding",
+      "content_encoding": [
+        "compress"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "7B226D657373616765223A226465636F64656420656E74697479227D",
+      "expected": {
+        "outcome": "rejected",
+        "error": "unknown_coding"
+      }
+    },
+    {
+      "id": "identity-mixed-is-ambiguous",
+      "content_encoding": [
+        "gzip, identity"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "ambiguous_coding"
+      }
+    },
+    {
+      "id": "empty-element-is-ambiguous",
+      "content_encoding": [
+        "gzip,"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "ambiguous_coding"
+      }
+    },
+    {
+      "id": "parameters-are-ambiguous",
+      "content_encoding": [
+        "gzip;q=1"
+      ],
+      "enabled_codings": [
+        "gzip"
+      ],
+      "decoded_limit": 4096,
+      "input": "1F8B08000000000002FFAB56CA4D2D2E4E4C4F55B2524A494DCE4F494D5148CD2BC92CA954AA05002EA0F0511C000000",
+      "expected": {
+        "outcome": "rejected",
+        "error": "ambiguous_coding"
+      }
+    },
+    {
+      "id": "zstd-raw-block",
+      "content_encoding": [
+        "zstd"
+      ],
+      "enabled_codings": [
+        "zstd"
+      ],
+      "decoded_limit": 4096,
+      "input": "28B52FFD201CE100007B226D657373616765223A226465636F64656420656E74697479227D",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": "7B226D657373616765223A226465636F64656420656E74697479227D"
+      }
+    },
+    {
+      "id": "zstd-empty-frame",
+      "content_encoding": [
+        "zstd"
+      ],
+      "enabled_codings": [
+        "zstd"
+      ],
+      "decoded_limit": 4096,
+      "input": "28B52FFD2000010000",
+      "expected": {
+        "outcome": "decoded",
+        "bytes": ""
+      }
+    }
+  ]
+}

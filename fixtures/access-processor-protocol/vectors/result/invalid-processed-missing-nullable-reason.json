@@ -1,0 +1,15 @@
+{
+  "message": "result",
+  "name": "invalid-processed-missing-nullable-reason",
+  "description": "Observation reason_code is required nullable.",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_obs_06",
+    "outcome": "processed",
+    "attachments": []
+  }
+}

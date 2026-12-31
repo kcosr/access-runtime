@@ -1,0 +1,7 @@
+# profile|message-coding|envelope-hex|expected-kind-or-error|expected-inner-hex
+grpc|identity|0000000003666f6f|data|666f6f
+connect|identity|0000000000|data|
+connect|identity|02000000027b7d|connect_end_stream|7b7d
+grpc|identity|02000000027b7d|invalid_envelope_flags|
+grpc|identity|0100000000|message_coding_mismatch|
+grpc|gzip|01000000036e6f74|malformed_compressed_message|

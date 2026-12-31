@@ -1,0 +1,57 @@
+[package]
+name = "http-access-runtime"
+description = "Protocol runtime and forwarding executor for HTTP access control"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+dev-harness = []
+
+[dependencies]
+access-async-contracts.workspace = true
+access-execution-context.workspace = true
+access-flow.workspace = true
+access-identity.workspace = true
+access-tls-trust.workspace = true
+allocator-api2.workspace = true
+base64.workspace = true
+bytes.workspace = true
+credential-core.workspace = true
+crc32fast.workspace = true
+flate2.workspace = true
+hmac.workspace = true
+http.workspace = true
+http-body.workspace = true
+http-body-util.workspace = true
+httparse.workspace = true
+http-access-mitm.workspace = true
+http-access-redaction.workspace = true
+http-access-types.workspace = true
+http-access-url.workspace = true
+if-addrs.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+rustls.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+x509-cert.workspace = true
+zeroize.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+access-tls-trust = { workspace = true, features = ["conformance-fixtures"] }
+h2.workspace = true
+http-access-conformance.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "test-util"] }
+
+[lints]
+workspace = true

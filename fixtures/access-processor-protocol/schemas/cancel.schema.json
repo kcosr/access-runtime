@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cancel.schema.json",
+  "title": "cancel",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "cancel"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "reason_code": {
+      "type": "string",
+      "enum": [
+        "caller_cancelled",
+        "deadline",
+        "chain_terminated",
+        "generation_retired",
+        "shutdown"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "reason_code"
+  ],
+  "additionalProperties": false
+}

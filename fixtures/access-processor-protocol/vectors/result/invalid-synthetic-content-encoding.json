@@ -1,0 +1,36 @@
+{
+  "message": "result",
+  "name": "invalid-synthetic-content-encoding",
+  "description": "Synthetic HTTP bodies are canonical identity and cannot declare content coding.",
+  "expected": "invalid",
+  "expected_error": "invalid_synthetic",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "outcome": "effects",
+    "flow": "synthesize",
+    "coverage": {
+      "status": "complete",
+      "profile": "configured_adapter"
+    },
+    "synthetic": {
+      "kind": "http.response",
+      "status": 403,
+      "headers": [
+        [
+          "content-encoding",
+          "gzip"
+        ]
+      ],
+      "connection": "close"
+    },
+    "attachments": []
+  }
+}

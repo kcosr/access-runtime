@@ -1,0 +1,11 @@
+{
+  "message": "cancel",
+  "name": "invalid-missing-reason",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "cancel",
+    "processing_protocol_version": 2
+  }
+}

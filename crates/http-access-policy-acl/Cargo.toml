@@ -1,0 +1,23 @@
+[package]
+name = "http-access-policy-acl"
+description = "ACL policy mechanics for product-neutral HTTP access facts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+access-execution-context.workspace = true
+access-identity.workspace = true
+http-access-types.workspace = true
+http-access-url.workspace = true
+
+[dev-dependencies]
+access-identity = { workspace = true, features = ["conformance-fixtures"] }
+http-access-conformance.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

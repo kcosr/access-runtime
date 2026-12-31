@@ -1,0 +1,14 @@
+{
+  "message": "shutdown",
+  "name": "invalid-mode",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "shutdown",
+    "processing_protocol_version": 2,
+    "mode": "now",
+    "remaining_budget_ms": 10000,
+    "reason": "reload"
+  }
+}

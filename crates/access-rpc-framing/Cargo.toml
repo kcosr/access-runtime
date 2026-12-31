@@ -1,0 +1,17 @@
+[package]
+name = "access-rpc-framing"
+description = "Bounded one-request/one-response framing for access RPC protocols"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+access-async-contracts.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

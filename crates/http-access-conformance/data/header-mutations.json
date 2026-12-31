@@ -1,0 +1,45 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "authored_set_then_append",
+      "initial": [{"name":"x-mode","value_hex":"6F6C64"}],
+      "mutations": [
+        {"operation":"set","condition":"always","name":"x-mode","values_hex":["737472696374"],"search_hex":null,"replacement_hex":null},
+        {"operation":"append","condition":"always","name":"x-mode","values_hex":["7461696C"],"search_hex":null,"replacement_hex":null}
+      ],
+      "expected": {"outcome":"accepted","fields":[{"name":"x-mode","value_hex":"737472696374"},{"name":"x-mode","value_hex":"7461696C"}]}
+    },
+    {
+      "id": "conditions_use_original_presence",
+      "initial": [{"name":"x-present","value_hex":"6F6C64"}],
+      "mutations": [
+        {"operation":"remove","condition":"if_present","name":"x-present","values_hex":[],"search_hex":null,"replacement_hex":null},
+        {"operation":"set","condition":"if_absent","name":"x-present","values_hex":["77726F6E67"],"search_hex":null,"replacement_hex":null},
+        {"operation":"append","condition":"if_present","name":"x-present","values_hex":["616761696E"],"search_hex":null,"replacement_hex":null},
+        {"operation":"set","condition":"always","name":"x-new","values_hex":["6669727374"],"search_hex":null,"replacement_hex":null},
+        {"operation":"set","condition":"if_present","name":"x-new","values_hex":["77726F6E67"],"search_hex":null,"replacement_hex":null},
+        {"operation":"set","condition":"if_absent","name":"x-new","values_hex":["66696E616C"],"search_hex":null,"replacement_hex":null}
+      ],
+      "expected": {"outcome":"accepted","fields":[{"name":"x-new","value_hex":"66696E616C"},{"name":"x-present","value_hex":"616761696E"}]}
+    },
+    {
+      "id": "replace_is_byte_exact",
+      "initial": [{"name":"x-text","value_hex":"6162616261"}],
+      "mutations": [{"operation":"replace","condition":"always","name":"x-text","values_hex":[],"search_hex":"6162","replacement_hex":"58"}],
+      "expected": {"outcome":"accepted","fields":[{"name":"x-text","value_hex":"585861"}]}
+    },
+    {
+      "id": "forbidden_authorization",
+      "initial": [],
+      "mutations": [{"operation":"set","condition":"always","name":"authorization","values_hex":["78"],"search_hex":null,"replacement_hex":null}],
+      "expected": {"outcome":"rejected","error":"forbidden_header"}
+    },
+    {
+      "id": "invalid_empty_set",
+      "initial": [],
+      "mutations": [{"operation":"set","condition":"always","name":"x-empty","values_hex":[],"search_hex":null,"replacement_hex":null}],
+      "expected": {"outcome":"rejected","error":"invalid_shape"}
+    }
+  ]
+}

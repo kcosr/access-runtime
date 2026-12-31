@@ -1,0 +1,106 @@
+{
+  "message": "hello",
+  "name": "invalid-limits-above-frame-ceiling",
+  "description": "Attachment byte ceilings are bounded by the 32-bit attachment region of the framing header (24.1); a per-message ceiling no frame can carry is not negotiable.",
+  "expected": "invalid",
+  "expected_error": "invalid_limits",
+  "metadata": {
+    "type": "hello",
+    "processing_protocol_versions": [
+      2
+    ],
+    "session": {
+      "family_id": "family_cfg42_screen",
+      "physical_id": "sess_01",
+      "class": "active"
+    },
+    "caller": {
+      "instance_id": "proxy-a",
+      "processor_configuration_id": "pcfg-screen-7",
+      "processor_instance_generation": "pinst-3"
+    },
+    "limits": {
+      "metadata_bytes": 65536,
+      "attachment_count": 32,
+      "attachment_bytes_each": 8388608,
+      "attachment_bytes_total": 1099511627776,
+      "in_flight": 256,
+      "finalize_in_flight": 0,
+      "in_flight_bytes": 536870912
+    },
+    "required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "whole_unit_replacement"
+    ],
+    "bindings": [
+      {
+        "id": "http-screen",
+        "operation": "content.process",
+        "events": [
+          "http.request.unit"
+        ],
+        "stages": [
+          "ordinary_http"
+        ],
+        "selected_headers": [],
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny",
+            "synthesize"
+          ],
+          "replacement": {
+            "target": "content",
+            "representation": "canonical_identity",
+            "max_bytes": 8388608
+          },
+          "synthetic": [
+            "http.response"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        },
+        "profile_selection": {
+          "kind": "exact",
+          "profile": "configured_adapter"
+        }
+      },
+      {
+        "id": "stream-screen",
+        "operation": "content.process",
+        "events": [
+          "stream.message.client"
+        ],
+        "stages": [
+          "established_stream"
+        ],
+        "selected_headers": [],
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny",
+            "synthesize"
+          ],
+          "replacement": {
+            "target": "content",
+            "representation": "logical_message",
+            "max_bytes": 8388608
+          },
+          "synthetic": [
+            "stream.server_messages"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        },
+        "profile_selection": {
+          "kind": "exact",
+          "profile": "configured_adapter"
+        }
+      }
+    ],
+    "applicability_scopes": []
+  }
+}

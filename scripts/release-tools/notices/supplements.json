@@ -1,0 +1,10 @@
+[
+  {
+    "file": "bytecode-alliance.txt",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "source": "https://github.com/bytecodealliance/wasi-rs/blob/3da562c06214feafc14d37bf290671636caa6718/LICENSE-MIT",
+    "packages": {
+      "cargo:wasip2@1.0.1+wasi-0.2.4": "0562428422c63773dad2c345a1882263bbf4d65cf3f42e90921f787ef5ad58e7"
+    }
+  }
+]

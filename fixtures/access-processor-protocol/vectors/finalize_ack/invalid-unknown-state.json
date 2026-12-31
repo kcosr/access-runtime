@@ -1,0 +1,14 @@
+{
+  "message": "finalize_ack",
+  "name": "invalid-unknown-state",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "finalize_ack",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "commit",
+    "state": "done"
+  }
+}

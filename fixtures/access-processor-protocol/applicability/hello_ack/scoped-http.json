@@ -1,0 +1,163 @@
+{
+  "message": "hello_ack",
+  "name": "scoped-http",
+  "description": "Scoped applicability semantic v2 contract.",
+  "expected": "valid",
+  "metadata": {
+    "type": "hello_ack",
+    "processing_protocol_version": 2,
+    "session_family_id": "family_cfg42_active",
+    "physical_session_id": "sess_a1",
+    "receiver_instance_id": "receiver-a",
+    "accepted_bindings": [
+      "http-screen",
+      "connect-gate"
+    ],
+    "limits": {
+      "metadata_bytes": 65536,
+      "attachment_count": 32,
+      "attachment_bytes_each": 8388608,
+      "attachment_bytes_total": 16777216,
+      "in_flight": 256,
+      "finalize_in_flight": 32,
+      "in_flight_bytes": 536870912
+    },
+    "accepted_required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "whole_unit_replacement",
+      "metadata_only_unit",
+      "scoped_applicability"
+    ],
+    "accepted_scope_contracts": [
+      {
+        "scope_binding_id": "screen-scope",
+        "receiver_policy_generation": "policy-7",
+        "unknown": "deny",
+        "parsers": [
+          {
+            "profile": "scope.parser@1",
+            "event": "http.request.unit",
+            "representation": "canonical_identity",
+            "max_input_bytes": 4096,
+            "max_output_bytes": 4096,
+            "required_headers": [
+              "content-type",
+              "host"
+            ]
+          }
+        ],
+        "classification_max_bytes": 4096
+      }
+    ]
+  },
+  "context": {
+    "hello": {
+      "type": "hello",
+      "processing_protocol_versions": [
+        2
+      ],
+      "session": {
+        "family_id": "family_cfg42_active",
+        "physical_id": "sess_a1",
+        "class": "active"
+      },
+      "caller": {
+        "instance_id": "proxy-a",
+        "processor_configuration_id": "pcfg-active-7",
+        "processor_instance_generation": "pinst-3"
+      },
+      "limits": {
+        "metadata_bytes": 65536,
+        "attachment_count": 32,
+        "attachment_bytes_each": 8388608,
+        "attachment_bytes_total": 16777216,
+        "in_flight": 256,
+        "finalize_in_flight": 32,
+        "in_flight_bytes": 536870912
+      },
+      "required_features": [
+        "cancellation",
+        "graceful_shutdown",
+        "whole_unit_replacement",
+        "metadata_only_unit",
+        "scoped_applicability"
+      ],
+      "bindings": [
+        {
+          "id": "http-screen",
+          "operation": "content.process",
+          "events": [
+            "http.request.unit"
+          ],
+          "stages": [
+            "ordinary_http"
+          ],
+          "selected_headers": [
+            "content-type",
+            "host"
+          ],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "canonical_identity",
+              "max_bytes": 4096
+            },
+            "coverage": "when_supported"
+          },
+          "profile_selection": {
+            "kind": "receiver_scope",
+            "scope_binding_id": "screen-scope"
+          }
+        },
+        {
+          "id": "connect-gate",
+          "operation": "content.process",
+          "events": [
+            "access.request.context"
+          ],
+          "stages": [
+            "ordinary_http"
+          ],
+          "selected_headers": [
+            "content-type",
+            "host"
+          ],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny"
+            ],
+            "coverage": "forbidden",
+            "metadata_only_unit": true
+          },
+          "profile_selection": {
+            "kind": "unprofiled"
+          }
+        }
+      ],
+      "applicability_scopes": [
+        {
+          "id": "screen-scope",
+          "receiver_scope": "generation-operations",
+          "context_binding_id": "connect-gate",
+          "content_binding_ids": [
+            "http-screen"
+          ],
+          "transport": [
+            {
+              "event": "http.request.unit",
+              "representation": "canonical_identity",
+              "max_input_bytes": 4096,
+              "max_output_bytes": 4096
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

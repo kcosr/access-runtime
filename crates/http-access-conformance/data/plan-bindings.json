@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "canonical_hex": "6163636573732D72756E74696D652F706C616E2D62696E64696E672F7637000001766BDAF6596B04FDE7E8727423ECE1E2BD6FFE623A657A0AC237D872568D278201000000106170692E6578616D706C652E7465737420FB000000092F76312F6974656D7301000000096D6F64653D66756C6C0001010000000B706172656E742E7465737424E3000000012F00010000000B706172656E742E74657374010000000C706172656E742D726F6F74730000000000000002222222222222222222222222222222222222222222222222222222222222222201000000106170692E6578616D706C652E74657374010000000C6F726967696E2D726F6F747300000000000000033333333333333333333333333333333333333333333333333333333333333333010000000F6D616E616765642D6E6574776F726B0000000000000009111111111111111111111111111111111111111111111111111111111111111100000000000003E800000000000007D00000000000000BB80000000000000FA0000000000000000400000000000000080000000000000000040000000000000001000000000000020000000000000000000000000000000000000000000000010000000000000000020000000000000004000000000000000200000000000000020000000000000000400000000000010A400000000000001000000000000000200000000000000000080000000000000001000000000000040000000000000000040000000000000800000000000000138800000000000001000000000000000004000000000000001000000000000000040000000000000004000000000000001A8000000000000136800000000100000001000000000006782D6D6F6465000000010000000673747269637400000000000100000001020100000006736572766572000000000000010000000E726564616374696F6E2D6D61696E0000000000000005010000000C636170747572652D6D61696E00000000000000060000000000010000000000000000020000000000000008000000000000000200000000000000020000000000000010400000000000011E400200000009746573742D6563686F0100000001310000000000000007010000000A616C6C6F772D6D61696E0000000201002A010000000974726163652D31323300000002000000000008637265642D617069000000000000000B00020000000D782D736572766963652D6B65790000000C637265642D73657276696365000000000000000C",
+        "digest": "d038a71edd21b0e510e6dec0940d33d843a93ea6480b8e22640fc6def4a5e4e3"
+      },
+      "field_mutations": [
+        {
+          "digest": "ebef9aef1a8c6bc261071776939238c93753e69ec2bdbe8b6c0c2ad727814b74",
+          "field": "request_binding"
+        },
+        {
+          "digest": "91393abef3184c7113ef9d0be6ae481aaae92383fdf112573c29d3ccd849dfd4",
+          "field": "origin"
+        },
+        {
+          "digest": "e5d5d3d50d8e7b7011b9b1762cf5605d92732c2d5d785068faf5ab2f2460c625",
+          "field": "origin_protocol"
+        },
+        {
+          "digest": "a5123afcbfb5add74a63031181a9485219cc4d1e4920c7ab55c25b37524cec81",
+          "field": "route"
+        },
+        {
+          "digest": "c5ee0a7aed56c87a284f70dc18f5c36996b0607eace7677dbca9423202adc9d4",
+          "field": "origin_security"
+        },
+        {
+          "digest": "d4e10bb6a1da810d175b0798b246c0f0cd5e35a7fac3e5c5b1b4a549b239de7a",
+          "field": "managed_network_policy"
+        },
+        {
+          "digest": "83e1769ceaacf0a7f2c2d5b186a3278e0a9c1f434a37e20c9eb5d415ca5bf66f",
+          "field": "timeouts"
+        },
+        {
+          "digest": "775263a66618ba7a90f396b3c10b110aedae174a9ca09c0b463d54d6d0eb58e4",
+          "field": "request_body"
+        },
+        {
+          "digest": "6f86ca4df7e2464e3b40d08464c756012fb952f183344d6e9e7aa72d905637c1",
+          "field": "response"
+        },
+        {
+          "digest": "7b3d4e8d6e45124fd5e0399c5c25baaea0179f612d413ec2ffdf4e3b48d21948",
+          "field": "request_mutations"
+        },
+        {
+          "digest": "ec9c51b057d813ff51ec3b9096036ddc0679edbf6195b8eba48a8c99e1ecd99b",
+          "field": "response_mutations"
+        },
+        {
+          "digest": "d7e0ff83ecf98efeb2edee3bbad4c83ceb8e851031ae1b867973e0fdf87eaabe",
+          "field": "redaction"
+        },
+        {
+          "digest": "0c3a1558ce5d14711a2cd08fd54d71a903a59663cfe5096445621e1c2f4d5e3c",
+          "field": "capture"
+        },
+        {
+          "digest": "86ba0c9c4fc886e5a822264e814954070663941f9153e084e8499509fa526d6f",
+          "field": "upgrade"
+        },
+        {
+          "digest": "2ab4524fc80780a2dd76f03207237be244112c9fd3c5f512f6d28497c1c6c325",
+          "field": "provenance"
+        },
+        {
+          "digest": "5bfb272fb4c12521604ff6d948839f0e69e1a545f8be2c4010e32b646a0614b5",
+          "field": "credential_mutations"
+        }
+      ],
+      "id": "representative_complete_plan",
+      "input": {
+        "capture": {
+          "limits": {
+            "chunk_bytes": 512,
+            "decoded_bytes": 4096,
+            "expansion_denominator": 1,
+            "expansion_numerator": 4,
+            "trailer_bytes": 0,
+            "trailer_count": 0,
+            "wire_bytes": 2048
+          },
+          "reference": {
+            "id": "capture-main",
+            "version": 6
+          }
+        },
+        "credential_mutations": [
+          {
+            "credential": {
+              "id": "cred-api",
+              "version": 11
+            },
+            "kind": "bearer",
+            "transport_requirement": "tls_required"
+          },
+          {
+            "credential": {
+              "id": "cred-service",
+              "version": 12
+            },
+            "kind": "custom_header",
+            "name": "x-service-key",
+            "transport_requirement": "tls_required"
+          }
+        ],
+        "managed_network_policy": {
+          "binding": "1111111111111111111111111111111111111111111111111111111111111111",
+          "id": "managed-network",
+          "version": 9
+        },
+        "origin": "https://api.example.test:8443/v1/items?mode=full",
+        "origin_protocol": "http1",
+        "origin_security": {
+          "authenticated_name": "api.example.test",
+          "kind": "custom_roots",
+          "reference": {
+            "binding": "3333333333333333333333333333333333333333333333333333333333333333",
+            "id": "origin-roots",
+            "version": 3
+          }
+        },
+        "provenance": {
+          "effective_policy": {
+            "kind": "rule",
+            "ordinal": 2,
+            "rule_id": "allow-main"
+          },
+          "policy_generation": 7,
+          "reason_category": "provider",
+          "reason_code": 42,
+          "trace_id": "trace-123"
+        },
+        "redaction": {
+          "id": "redaction-main",
+          "version": 5
+        },
+        "request_binding": "766bdaf6596b04fde7e8727423ece1e2bd6ffe623a657a0ac237d872568d2782",
+        "request_body": {
+          "limits": {
+            "chunk_bytes": 512,
+            "decoded_bytes": 2048,
+            "expansion_denominator": 1,
+            "expansion_numerator": 4,
+            "trailer_bytes": 0,
+            "trailer_count": 0,
+            "wire_bytes": 1024
+          },
+          "representation": "preserved_content_coded",
+          "trailer_policy": "deny"
+        },
+        "request_mutations": [
+          {
+            "condition": "always",
+            "name": "x-mode",
+            "operation": "set",
+            "replacement_hex": null,
+            "search_hex": null,
+            "values_hex": [
+              "737472696374"
+            ]
+          }
+        ],
+        "response": {
+          "idle_ms": 5000,
+          "limits": {
+            "chunk_bytes": 1024,
+            "decoded_bytes": 8192,
+            "expansion_denominator": 1,
+            "expansion_numerator": 8,
+            "trailer_bytes": 2048,
+            "trailer_count": 4,
+            "wire_bytes": 4096
+          }
+        },
+        "response_mutations": [
+          {
+            "condition": "if_present",
+            "name": "server",
+            "operation": "remove",
+            "replacement_hex": null,
+            "search_hex": null,
+            "values_hex": []
+          }
+        ],
+        "route": {
+          "kind": "parent",
+          "security": {
+            "authenticated_name": "parent.test",
+            "kind": "custom_roots",
+            "reference": {
+              "binding": "2222222222222222222222222222222222222222222222222222222222222222",
+              "id": "parent-roots",
+              "version": 2
+            }
+          },
+          "target": "https://parent.test:9443/"
+        },
+        "timeouts": {
+          "body_idle_ms": 3000,
+          "connect_ms": 1000,
+          "response_head_ms": 2000,
+          "upgrade_idle_ms": 4000
+        },
+        "upgrade": {
+          "kind": "other",
+          "protocol": "test-echo/1"
+        }
+      }
+    }
+  ],
+  "contract_version": 7
+}

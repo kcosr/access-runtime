@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  schedule: [{ cron: '23 6 * * 1' }]
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  REVIEW_PR: ${{ github.event.pull_request.number }}
+  RUST_TEST_THREADS: 3
+
+jobs:
+  gate-r:
+    permissions:
+      contents: read
+      pull-requests: read
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+      - name: Record the tested commit and tree
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git show -s --format='tested-source %H %T'
+      - name: Install Rust and required targets
+        run: |
+          rustup toolchain install --profile minimal
+          rustup target add --toolchain 1.99.1 aarch64-unknown-linux-gnu aarch64-apple-darwin x86_64-pc-windows-msvc
+          rustup toolchain install nightly-2026-07-13 --profile minimal
+      - name: Identify the merged pull request
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$REVIEW_BASE"
+          head=$(git rev-parse HEAD^2)
+          number=$(gh api -H 'X-GitHub-Api-Version: 2026-03-10' "repos/$GITHUB_REPOSITORY/commits/$SOURCE_SHA/pulls" |
+            jq -er --arg base "$REVIEW_BASE" --arg head "$head" '
+              [.[] | select(.base.sha == $base and .head.sha == $head and .merged_at != null and .base.ref == "main")] |
+              if length == 1 then .[0].number else error("expected one merged PR") end')
+          echo "REVIEW_PR=$number" >> "$GITHUB_ENV"
+      - name: Check the workspace and release notes
+        env:
+          REVIEW_ACTION: ${{ github.event.action || github.event_name }}
+          RELEASE_REVIEW: ${{ vars.RELEASE_REVIEW }}
+        run: |
+          python3 -I -B scripts/release-tools/verify.py --product access-runtime
+          if [[ "$GITHUB_EVENT_NAME" == push && "$REVIEW_BASE" == "0000000000000000000000000000000000000000" ]]; then
+            test "$(git rev-parse --is-shallow-repository)" = false
+            test "$(git rev-list --count HEAD)" = 1
+            python3 -I -B scripts/release-tools/changelog.py --product access-runtime
+          else
+            python3 -I -B scripts/release-tools/check_review.py --product access-runtime
+          fi
+          echo "review-event $REVIEW_ACTION $REVIEW_PR $REVIEW_BASE"
+          python3 -I -B scripts/release-tools/notices.py --product access-runtime
+      - name: Install Linux arm64 C toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+      - name: Install pinned repository policy tools
+        run: |
+          cargo install cargo-public-api --version 0.52.0 --locked
+          cargo install cargo-audit --version 0.22.2 --locked
+          cargo install cargo-deny --version 0.20.2 --locked
+      - name: Provision RustSec advisory database
+        run: |
+          cargo audit --deny warnings
+          cargo audit --no-fetch --deny warnings --file fixtures/consumer-harness/Cargo.lock
+          cargo audit --no-fetch --deny warnings --file scripts/tests/fixtures/hyper/Cargo.lock
+      - name: Gate R
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/access-runtime-gate-r-target
+        run: |
+          df -h /
+          scripts/gate-r.sh
+      - name: Clear Gate R build directory
+        continue-on-error: true
+        if: always()
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/access-runtime-gate-r-target
+        run: |
+          df -h /
+          du -sh "$CARGO_TARGET_DIR" 2>/dev/null || true
+          rm -rf -- "$CARGO_TARGET_DIR"
+          test ! -e "$CARGO_TARGET_DIR"
+          df -h /
+      - name: Repository policy and portability checks
+        env:
+          ACCESS_RUNTIME_COMPILE_TARGETS: x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu
+          CARGO_INCREMENTAL: "0"
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+          CARGO_TARGET_DIR: ${{ runner.temp }}/access-runtime-repository-target
+        run: |
+          test ! -e "${{ runner.temp }}/access-runtime-gate-r-target"
+          df -h /
+          scripts/check-repository.sh
+      - name: Clear repository build directory
+        continue-on-error: true
+        if: always()
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/access-runtime-repository-target
+        run: |
+          df -h /
+          du -sh "$CARGO_TARGET_DIR" 2>/dev/null || true
+          rm -rf -- "$CARGO_TARGET_DIR"
+          test ! -e "$CARGO_TARGET_DIR"
+          df -h /
+
+  native-compile-targets:
+    if: github.event_name != 'schedule' && github.event.pull_request.draft != true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: aarch64-apple-darwin
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+      - name: Record the tested commit and tree
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git show -s --format='tested-source %H %T'
+      - name: Install Rust and target
+        shell: bash
+        run: |
+          rustup toolchain install --profile minimal
+          rustup target add --toolchain 1.99.1 "${{ matrix.target }}"
+      - name: Compile supported target
+        shell: bash
+        env:
+          ACCESS_RUNTIME_COMPILE_TARGETS: ${{ matrix.target }}
+        run: scripts/check-supported-targets.sh

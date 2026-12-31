@@ -1,0 +1,36 @@
+{
+  "message": "result",
+  "name": "invalid-attachment-kind-mismatch",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_attachment",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "outcome": "effects",
+    "flow": "continue",
+    "coverage": {
+      "status": "complete",
+      "profile": "configured_adapter"
+    },
+    "replacement": {
+      "target": "content",
+      "attachment": "replacement",
+      "representation": "canonical_identity"
+    },
+    "attachments": [
+      {
+        "id": "replacement",
+        "kind": "synthetic",
+        "length": 4
+      }
+    ]
+  }
+}

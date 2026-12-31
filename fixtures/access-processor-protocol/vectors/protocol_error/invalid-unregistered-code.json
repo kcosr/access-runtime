@@ -1,0 +1,13 @@
+{
+  "message": "protocol_error",
+  "name": "invalid-unregistered-code",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "protocol_error",
+    "processing_protocol_version": 2,
+    "code": "parse_error_at_byte_12",
+    "fatal": true
+  }
+}

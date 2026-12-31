@@ -1,0 +1,13 @@
+{
+  "message": "finalize",
+  "name": "abort-disconnected",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "abort",
+    "reason_code": "disconnected"
+  }
+}

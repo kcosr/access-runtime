@@ -1,0 +1,13 @@
+{
+  "message": "shutdown",
+  "name": "cancel",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "shutdown",
+    "processing_protocol_version": 2,
+    "mode": "cancel",
+    "remaining_budget_ms": 10000,
+    "reason": "crash_loop"
+  }
+}

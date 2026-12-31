@@ -1,0 +1,43 @@
+{
+  "message": "result",
+  "name": "invalid-synthesize-with-outputs",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_result",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "outcome": "effects",
+    "flow": "synthesize",
+    "coverage": {
+      "status": "complete",
+      "profile": "configured_adapter"
+    },
+    "outputs": [
+      {
+        "slot": "origin_bearer",
+        "attachment": "c"
+      }
+    ],
+    "synthetic": {
+      "kind": "http.response",
+      "status": 403,
+      "headers": [],
+      "connection": "close"
+    },
+    "attachments": [
+      {
+        "id": "c",
+        "kind": "sensitive_output",
+        "length": 1
+      }
+    ]
+  }
+}

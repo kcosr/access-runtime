@@ -1,0 +1,88 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "partial_body_rejected",
+      "input": {
+        "ingress_mode": "explicit_http",
+        "http_version": "http11",
+        "method": "POST",
+        "url": "http://replay.test/body",
+        "headers": [
+          {
+            "name": "content-length",
+            "value_hex": "33"
+          }
+        ],
+        "body_framing": {
+          "kind": "content_length",
+          "length": 3
+        },
+        "upgrade": {
+          "kind": "none"
+        },
+        "peer_ip": "192.0.2.40",
+        "sensitive_header_presence": [],
+        "revision": 4,
+        "body_representation": "preserved_content_coded",
+        "body_observation": {
+          "kind": "partial",
+          "observed_hex": "61"
+        },
+        "identity": {
+          "state": "disabled"
+        },
+        "request_trailers_declared": false
+      },
+      "expected": {
+        "outcome": "rejected",
+        "error": "partial_body"
+      }
+    },
+    {
+      "id": "complete_body_replayable",
+      "input": {
+        "ingress_mode": "explicit_http",
+        "http_version": "http11",
+        "method": "POST",
+        "url": "http://replay.test/body",
+        "headers": [
+          {
+            "name": "content-length",
+            "value_hex": "33"
+          }
+        ],
+        "body_framing": {
+          "kind": "content_length",
+          "length": 3
+        },
+        "upgrade": {
+          "kind": "none"
+        },
+        "peer_ip": "192.0.2.40",
+        "sensitive_header_presence": [],
+        "revision": 4,
+        "body_representation": "preserved_content_coded",
+        "body_observation": {
+          "kind": "complete",
+          "body_hex": "616263"
+        },
+        "identity": {
+          "state": "disabled"
+        },
+        "request_trailers_declared": false
+      },
+      "expected": {
+        "outcome": "accepted",
+        "expected": {
+          "canonical_hex": "6163636573732D72756E74696D652F726571756573742D62696E64696E672F7634000001000100000004504F5354000000000B7265706C61792E746573740050000000052F626F647900000000010000000E636F6E74656E742D6C656E67746800000001330100000000000000030000C000022800000000000000000000000400010000000000000003BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD0000001561772E6964656E746974792D62696E64696E670100000000",
+          "digest": "40842e62d054d8204a3d409636b414467fc7889ef48f0b45c13003b6b37be710"
+        },
+        "replay_chunks_hex": [
+          "61",
+          "6263"
+        ]
+      }
+    }
+  ]
+}

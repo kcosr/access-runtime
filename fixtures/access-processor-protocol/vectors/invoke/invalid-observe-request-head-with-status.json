@@ -1,0 +1,70 @@
+{
+  "message": "invoke",
+  "name": "invalid-observe-request-head-with-status",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_invocation",
+  "metadata": {
+    "type": "invoke",
+    "processing_protocol_version": 2,
+    "binding_id": "request-source",
+    "operation": "traffic.observe",
+    "event_id": "ev_01",
+    "operation_id": "op_obs_16",
+    "exchange_id": "ex_01",
+    "event": "http.request.head",
+    "stage": "held_stream_head",
+    "origin": "downstream",
+    "policy_generation": 42,
+    "rule_id": "llm-egress",
+    "identity": {
+      "state": "authenticated",
+      "principal": {
+        "authority": "workspace",
+        "id": "checked-principal",
+        "kind": "user"
+      },
+      "groups": []
+    },
+    "execution_context": "external",
+    "source": {
+      "ip": "192.0.2.10",
+      "port": 43120
+    },
+    "destination": {
+      "scheme": "https",
+      "host": "example.invalid",
+      "port": 443,
+      "url": "https://example.invalid/connect"
+    },
+    "provenance": {
+      "origin": "downstream",
+      "last_producer": "native:redaction",
+      "parent_revision": 1,
+      "applied_native_profiles": [
+        "known-secrets-json"
+      ]
+    },
+    "payload": {
+      "kind": "http_head",
+      "direction": "request",
+      "method": "POST",
+      "url": "https://example.invalid/aiserver.v1.AiService/StreamChat",
+      "http_version": "2",
+      "headers": [
+        [
+          "content-type",
+          "application/connect+proto"
+        ]
+      ],
+      "representation": {
+        "representation": "canonical_identity"
+      },
+      "status": 200
+    },
+    "attachments": [],
+    "sequence": 0,
+    "view": "normalized_downstream",
+    "source_attempt_id": "att_01"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "message": "protocol_error",
+  "name": "invalid-missing-fatal",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "protocol_error",
+    "processing_protocol_version": 2,
+    "code": "invalid_correlation"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "message": "shutdown_ack",
+  "name": "invalid-with-identifiers",
+  "description": "Shutdown acknowledgements carry counts, never identifiers or content.",
+  "expected": "invalid",
+  "expected_error": "unknown_field",
+  "metadata": {
+    "type": "shutdown_ack",
+    "processing_protocol_version": 2,
+    "operations": {
+      "completed": 12,
+      "cancelled": 1,
+      "pending": 0
+    },
+    "finalizations": {
+      "completed": 3,
+      "cancelled": 0,
+      "pending": 1
+    },
+    "pending_operation_ids": [
+      "op_1"
+    ]
+  }
+}

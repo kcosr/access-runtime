@@ -1,0 +1,17 @@
+[package]
+name = "pipeline-ownership-check"
+description = "Repository checks for ownership, test inventories and platform API boundaries"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+
+[lints]
+workspace = true

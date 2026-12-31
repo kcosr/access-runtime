@@ -1,0 +1,1192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invoke.schema.json",
+  "title": "invoke",
+  "$defs": {
+    "accessContext": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "access_context"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]{1,32}$"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "http_version": {
+          "$ref": "common.schema.json#/$defs/httpVersion"
+        },
+        "headers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "upgrade": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "$ref": "common.schema.json#/$defs/coding"
+            }
+          },
+          "required": [
+            "protocol"
+          ],
+          "additionalProperties": false
+        },
+        "body_availability": {
+          "const": "omitted"
+        }
+      },
+      "required": [
+        "kind",
+        "method",
+        "url",
+        "http_version",
+        "headers",
+        "body_availability"
+      ],
+      "additionalProperties": false
+    },
+    "httpRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "http_request"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]{1,32}$"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "http_version": {
+          "$ref": "common.schema.json#/$defs/httpVersion"
+        },
+        "headers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "trailers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "attachment": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "media_type": {
+              "$ref": "common.schema.json#/$defs/mediaType"
+            },
+            "representation": {
+              "$ref": "common.schema.json#/$defs/representation"
+            },
+            "completeness": {
+              "$ref": "common.schema.json#/$defs/completeness"
+            },
+            "content_codings": {
+              "$ref": "common.schema.json#/$defs/codings"
+            },
+            "payload_profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "representation",
+            "completeness"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "method",
+        "url",
+        "http_version",
+        "headers",
+        "trailers",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "httpResponse": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "http_response"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "http_version": {
+          "$ref": "common.schema.json#/$defs/httpVersion"
+        },
+        "headers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "trailers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "attachment": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "media_type": {
+              "$ref": "common.schema.json#/$defs/mediaType"
+            },
+            "representation": {
+              "$ref": "common.schema.json#/$defs/representation"
+            },
+            "completeness": {
+              "$ref": "common.schema.json#/$defs/completeness"
+            },
+            "content_codings": {
+              "$ref": "common.schema.json#/$defs/codings"
+            },
+            "payload_profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "representation",
+            "completeness"
+          ],
+          "additionalProperties": false
+        },
+        "publication_state": {
+          "const": "head_uncommitted"
+        }
+      },
+      "required": [
+        "kind",
+        "status",
+        "http_version",
+        "headers",
+        "trailers",
+        "content",
+        "publication_state"
+      ],
+      "additionalProperties": false
+    },
+    "httpHead": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "http_head"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]{1,32}$"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "http_version": {
+          "$ref": "common.schema.json#/$defs/httpVersion"
+        },
+        "headers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        },
+        "representation": {
+          "type": "object",
+          "properties": {
+            "representation": {
+              "$ref": "common.schema.json#/$defs/representation"
+            },
+            "media_type": {
+              "$ref": "common.schema.json#/$defs/mediaType"
+            },
+            "content_codings": {
+              "$ref": "common.schema.json#/$defs/codings"
+            }
+          },
+          "required": [
+            "representation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "http_version",
+        "headers",
+        "representation"
+      ],
+      "additionalProperties": false
+    },
+    "httpBodyChunk": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "http_body_chunk"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ]
+        },
+        "attachment": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "representation": {
+          "$ref": "common.schema.json#/$defs/representation"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "attachment",
+        "representation"
+      ],
+      "additionalProperties": false
+    },
+    "httpTrailers": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "http_trailers"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ]
+        },
+        "trailers": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "projection": {
+                  "const": "selected"
+                },
+                "headers": {
+                  "$ref": "common.schema.json#/$defs/headers"
+                }
+              },
+              "required": [
+                "projection",
+                "headers"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "projection": {
+                  "const": "omitted"
+                },
+                "count": {
+                  "$ref": "common.schema.json#/$defs/safeInteger"
+                }
+              },
+              "required": [
+                "projection",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "trailers"
+      ],
+      "additionalProperties": false
+    },
+    "sourceComplete": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "source_complete"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ]
+        },
+        "source_outcome": {
+          "$ref": "common.schema.json#/$defs/sourceOutcome"
+        },
+        "observation_integrity": {
+          "$ref": "common.schema.json#/$defs/observationIntegrity"
+        },
+        "last_sequence": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dropped_count": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "source_outcome",
+        "observation_integrity",
+        "last_sequence",
+        "dropped_count"
+      ],
+      "additionalProperties": false
+    },
+    "viewComplete": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "view_complete"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "request",
+            "response"
+          ]
+        },
+        "view_outcome": {
+          "type": "string",
+          "enum": [
+            "published",
+            "not_published"
+          ]
+        },
+        "observation_integrity": {
+          "$ref": "common.schema.json#/$defs/observationIntegrity"
+        },
+        "last_sequence": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "view_outcome",
+        "observation_integrity",
+        "last_sequence",
+        "final_revision"
+      ],
+      "additionalProperties": false
+    },
+    "logicalMessage": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "logical_message"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "client",
+            "server"
+          ]
+        },
+        "framing": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "$ref": "common.schema.json#/$defs/framingProfile"
+            },
+            "profile_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "message_encoding": {
+              "$ref": "common.schema.json#/$defs/coding"
+            },
+            "compressed_on_wire": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "profile",
+            "profile_version",
+            "message_encoding",
+            "compressed_on_wire"
+          ],
+          "additionalProperties": false
+        },
+        "envelope_kind": {
+          "type": "string",
+          "enum": [
+            "data",
+            "end_stream"
+          ]
+        },
+        "message_type": {
+          "$ref": "common.schema.json#/$defs/messageType"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "attachment": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "media_type": {
+              "$ref": "common.schema.json#/$defs/mediaType"
+            },
+            "representation": {
+              "$ref": "common.schema.json#/$defs/representation"
+            },
+            "completeness": {
+              "$ref": "common.schema.json#/$defs/completeness"
+            },
+            "content_codings": {
+              "$ref": "common.schema.json#/$defs/codings"
+            },
+            "payload_profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "representation",
+            "completeness"
+          ],
+          "additionalProperties": false
+        },
+        "end_stream": {
+          "type": "object",
+          "properties": {
+            "trailers": {
+              "$ref": "common.schema.json#/$defs/headers"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "$ref": "common.schema.json#/$defs/coding"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "trailers"
+          ],
+          "additionalProperties": false
+        },
+        "publication_state": {
+          "$ref": "common.schema.json#/$defs/publicationState"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "framing",
+        "envelope_kind",
+        "publication_state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "direction": {
+                "const": "client"
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "framing": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "websocket",
+                      "connect",
+                      "grpc",
+                      "length_delimited"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "streamSourceComplete": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stream_source_complete"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "client",
+            "server"
+          ]
+        },
+        "source_outcome": {
+          "$ref": "common.schema.json#/$defs/sourceOutcome"
+        },
+        "observation_integrity": {
+          "$ref": "common.schema.json#/$defs/observationIntegrity"
+        },
+        "last_sequence": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dropped_count": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "source_outcome",
+        "observation_integrity",
+        "last_sequence",
+        "dropped_count"
+      ],
+      "additionalProperties": false
+    },
+    "streamViewComplete": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stream_view_complete"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "client",
+            "server"
+          ]
+        },
+        "framing": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "$ref": "common.schema.json#/$defs/framingProfile"
+            },
+            "profile_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "message_encoding": {
+              "$ref": "common.schema.json#/$defs/coding"
+            },
+            "compressed_on_wire": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "profile",
+            "profile_version",
+            "message_encoding",
+            "compressed_on_wire"
+          ],
+          "additionalProperties": false
+        },
+        "source_sequence": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "view_outcome": {
+          "type": "string",
+          "enum": [
+            "delivered",
+            "published",
+            "not_published",
+            "delivery_failed"
+          ]
+        },
+        "observation_integrity": {
+          "$ref": "common.schema.json#/$defs/observationIntegrity"
+        },
+        "last_sequence": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "framing",
+        "source_sequence",
+        "view_outcome",
+        "observation_integrity",
+        "last_sequence",
+        "final_revision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "direction": {
+                "const": "client"
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "framing": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "websocket",
+                      "connect",
+                      "grpc",
+                      "length_delimited"
+                    ]
+                  }
+                }
+              },
+              "view_outcome": {
+                "enum": [
+                  "published",
+                  "not_published",
+                  "delivery_failed"
+                ]
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "framing": {
+                  "properties": {
+                    "profile": {
+                      "const": "sse"
+                    }
+                  },
+                  "required": [
+                    "profile"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "view_outcome": {
+                  "enum": [
+                    "published",
+                    "not_published"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "view_outcome": {
+                  "enum": [
+                    "delivered",
+                    "not_published",
+                    "delivery_failed"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "deliveryComplete": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "delivery_complete"
+        },
+        "delivery_outcome": {
+          "type": "string",
+          "enum": [
+            "delivered",
+            "downstream_cancelled",
+            "delivery_failed"
+          ]
+        },
+        "final_provenance": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "$ref": "common.schema.json#/$defs/origin"
+            },
+            "last_producer": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "parent_revision": {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            },
+            "applied_native_profiles": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/identifier"
+              },
+              "minItems": 0,
+              "maxItems": 256,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "origin",
+            "last_producer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "delivery_outcome",
+        "final_provenance"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/accessContext"
+        },
+        {
+          "$ref": "#/$defs/httpRequest"
+        },
+        {
+          "$ref": "#/$defs/httpResponse"
+        },
+        {
+          "$ref": "#/$defs/httpHead"
+        },
+        {
+          "$ref": "#/$defs/httpBodyChunk"
+        },
+        {
+          "$ref": "#/$defs/httpTrailers"
+        },
+        {
+          "$ref": "#/$defs/sourceComplete"
+        },
+        {
+          "$ref": "#/$defs/viewComplete"
+        },
+        {
+          "$ref": "#/$defs/logicalMessage"
+        },
+        {
+          "$ref": "#/$defs/streamSourceComplete"
+        },
+        {
+          "$ref": "#/$defs/streamViewComplete"
+        },
+        {
+          "$ref": "#/$defs/deliveryComplete"
+        }
+      ]
+    },
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "disabled"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "anonymous"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "authenticated"
+            },
+            "principal": {
+              "type": "object",
+              "properties": {
+                "authority": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "service_account",
+                    "system"
+                  ]
+                }
+              },
+              "required": [
+                "authority",
+                "id",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "authority": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "authority",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "state",
+            "principal",
+            "groups"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "common.schema.json#/$defs/origin"
+        },
+        "last_producer": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "parent_revision": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "applied_native_profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/identifier"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "origin",
+        "last_producer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "invoke"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "binding_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "operation": {
+      "$ref": "common.schema.json#/$defs/operation"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "operation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "chain_execution_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "parent_chain_execution_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "exchange_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "step_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "event": {
+      "$ref": "common.schema.json#/$defs/event"
+    },
+    "stage": {
+      "$ref": "common.schema.json#/$defs/stage"
+    },
+    "origin": {
+      "$ref": "common.schema.json#/$defs/origin"
+    },
+    "source_attempt_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "observation_stream_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "sequence": {
+      "$ref": "common.schema.json#/$defs/safeInteger"
+    },
+    "policy_generation": {
+      "$ref": "common.schema.json#/$defs/safeInteger"
+    },
+    "rule_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "execution_context": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 45
+        },
+        "port": {
+          "$ref": "common.schema.json#/$defs/port"
+        }
+      },
+      "required": [
+        "ip",
+        "port"
+      ],
+      "additionalProperties": false
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": [
+            "http",
+            "https",
+            "ws",
+            "wss"
+          ]
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253,
+          "pattern": "^[0-9A-Za-z.:[\\]-]{1,253}$"
+        },
+        "port": {
+          "$ref": "common.schema.json#/$defs/port"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      },
+      "required": [
+        "scheme",
+        "host",
+        "port",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "remaining_budget_ms": {
+      "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+    },
+    "current_revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "view": {
+      "$ref": "common.schema.json#/$defs/observationView"
+    },
+    "related_active_operation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "allowed": {
+      "$ref": "common.schema.json#/$defs/allowedEffects"
+    },
+    "attachments": {
+      "$ref": "common.schema.json#/$defs/attachments"
+    },
+    "applicability": {
+      "$ref": "common.schema.json#/$defs/applicabilityContext"
+    },
+    "connection_context": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "destination": {
+          "type": "object",
+          "properties": {
+            "scheme": {
+              "type": "string",
+              "enum": [
+                "http",
+                "https",
+                "ws",
+                "wss"
+              ]
+            },
+            "host": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 253,
+              "pattern": "^[0-9A-Za-z.:[\\]-]{1,253}$"
+            },
+            "port": {
+              "$ref": "common.schema.json#/$defs/port"
+            },
+            "url": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          },
+          "required": [
+            "scheme",
+            "host",
+            "port",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "headers": {
+          "$ref": "common.schema.json#/$defs/headers"
+        }
+      },
+      "required": [
+        "method",
+        "destination",
+        "headers"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "binding_id",
+    "operation",
+    "event_id",
+    "operation_id",
+    "exchange_id",
+    "event",
+    "stage",
+    "origin",
+    "policy_generation",
+    "rule_id",
+    "identity",
+    "execution_context",
+    "source",
+    "destination",
+    "provenance",
+    "payload",
+    "attachments"
+  ],
+  "additionalProperties": false
+}

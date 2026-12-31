@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shutdown_ack.schema.json",
+  "title": "shutdown_ack",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "shutdown_ack"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "cancelled": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "pending": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        }
+      },
+      "required": [
+        "completed",
+        "cancelled",
+        "pending"
+      ],
+      "additionalProperties": false
+    },
+    "finalizations": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "cancelled": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "pending": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        }
+      },
+      "required": [
+        "completed",
+        "cancelled",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "operations",
+    "finalizations"
+  ],
+  "additionalProperties": false
+}

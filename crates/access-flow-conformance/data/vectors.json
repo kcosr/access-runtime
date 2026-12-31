@@ -1,0 +1,256 @@
+{
+  "wire_protocol": "AW Access Flow",
+  "wire_versions": [1, 2],
+  "vectors": [
+    {
+      "name": "absent",
+      "hex": "415741460101010001bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "192.0.2.10",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "anonymous",
+      "hex": "415741460101010101bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "192.0.2.10",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "anonymous",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "bearer",
+      "hex": "415741460101010201bbc000020a00206162636465666768696a6b6c6d6e6f707172737475767778797a414243444546",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "192.0.2.10",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "bearer",
+        "presentation_length": 32
+      }
+    },
+    {
+      "name": "unicast-before-multicast",
+      "hex": "415741460101010001bbdfffffff0000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "223.255.255.255",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "reserved-after-multicast",
+      "hex": "415741460101010001bbf00000000000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "240.0.0.0",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "high-unicast-before-broadcast",
+      "hex": "415741460101010001bbfffffffe0000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "255.255.255.254",
+        "port": 443,
+        "wire_version": 1,
+        "execution_context": null,
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "v2-absent-context",
+      "hex": "415741460201010001bbc000020a000000",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "192.0.2.10",
+        "port": 443,
+        "wire_version": 2,
+        "execution_context": null,
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    },
+    {
+      "name": "v2-internal-context",
+      "hex": "415741460201010001bbc000020a000008696e7465726e616c",
+      "allowed_destination_ports": [443],
+      "expected": {
+        "address": "192.0.2.10",
+        "port": 443,
+        "wire_version": 2,
+        "execution_context": "internal",
+        "presentation": "absent",
+        "presentation_length": 0
+      }
+    }
+  ],
+  "invalid_vectors": [
+    {
+      "name": "wrong-magic",
+      "hex": "005741460101010001bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_magic"
+    },
+    {
+      "name": "wrong-version",
+      "hex": "415741460301010001bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "unsupported_version"
+    },
+    {
+      "name": "wrong-flow-kind",
+      "hex": "415741460102010001bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "unsupported_flow_kind"
+    },
+    {
+      "name": "wrong-address-family",
+      "hex": "415741460101020001bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "unsupported_address_family"
+    },
+    {
+      "name": "unknown-presentation",
+      "hex": "415741460101010301bbc000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "unsupported_presentation"
+    },
+    {
+      "name": "zero-port",
+      "hex": "41574146010101000000c000020a0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "zero_port"
+    },
+    {
+      "name": "port-not-allowed",
+      "hex": "415741460101010001bbc000020a0000",
+      "allowed_destination_ports": [80],
+      "expected_error": "destination_port_not_allowed"
+    },
+    {
+      "name": "unspecified-destination",
+      "hex": "415741460101010001bb000000000000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "unspecified-destination-and-port-not-allowed",
+      "hex": "41574146010101000050000000000000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "multicast-destination",
+      "hex": "415741460101010001bbe00000010000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "multicast-lower-boundary",
+      "hex": "415741460101010001bbe00000000000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "multicast-upper-boundary",
+      "hex": "415741460101010001bbefffffff0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "broadcast-destination",
+      "hex": "415741460101010001bbffffffff0000",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_destination_address"
+    },
+    {
+      "name": "absent-with-payload",
+      "hex": "415741460101010001bbc000020a000161",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_presentation_length"
+    },
+    {
+      "name": "anonymous-with-payload",
+      "hex": "415741460101010101bbc000020a000161",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_presentation_length"
+    },
+    {
+      "name": "bearer-too-short",
+      "hex": "415741460101010201bbc000020a001f",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_presentation_length"
+    },
+    {
+      "name": "bearer-too-long",
+      "hex": "415741460101010201bbc000020a1001",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_presentation_length"
+    },
+    {
+      "name": "truncated-bearer",
+      "hex": "415741460101010201bbc000020a0020616263",
+      "allowed_destination_ports": [443],
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "bearer-with-space",
+      "hex": "415741460101010201bbc000020a00206162636465666720696a6b6c6d6e6f707172737475767778797a414243444546",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_bearer_presentation"
+    },
+    {
+      "name": "trailing-byte",
+      "hex": "415741460101010001bbc000020a000000",
+      "allowed_destination_ports": [443],
+      "expected_error": "trailing_data"
+    },
+    {
+      "name": "v2-context-too-long",
+      "hex": "415741460201010001bbc000020a000041",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_execution_context"
+    },
+    {
+      "name": "v2-malformed-context",
+      "hex": "415741460201010001bbc000020a00000131",
+      "allowed_destination_ports": [443],
+      "expected_error": "invalid_execution_context"
+    },
+    {
+      "name": "v2-truncated-context",
+      "hex": "415741460201010001bbc000020a000008696e74",
+      "allowed_destination_ports": [443],
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "v2-trailing-byte",
+      "hex": "415741460201010001bbc000020a00000000",
+      "allowed_destination_ports": [443],
+      "expected_error": "trailing_data"
+    }
+  ]
+}

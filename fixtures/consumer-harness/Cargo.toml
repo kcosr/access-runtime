@@ -1,0 +1,7 @@
+[workspace]
+members = ["surface", "managed", "standalone"]
+resolver = "3"
+
+[patch.crates-io]
+h2 = { path = "../../third_party/h2" }
+hyper = { path = "../../third_party/hyper" }

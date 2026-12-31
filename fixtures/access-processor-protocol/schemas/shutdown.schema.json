@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shutdown.schema.json",
+  "title": "shutdown",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "shutdown"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "drain",
+        "cancel"
+      ]
+    },
+    "remaining_budget_ms": {
+      "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/code"
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "mode",
+    "remaining_budget_ms",
+    "reason"
+  ],
+  "additionalProperties": false
+}

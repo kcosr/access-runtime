@@ -1,0 +1,26 @@
+[package]
+name = "access-flow-relay"
+description = "Connector-generic Linux transparent TCP to Access Flow relay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+test-support = []
+
+[lints]
+workspace = true
+
+[dependencies]
+access-async-contracts.workspace = true
+access-execution-context.workspace = true
+access-flow.workspace = true
+access-identity.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { workspace = true, features = ["net"] }

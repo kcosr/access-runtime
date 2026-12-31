@@ -1,0 +1,30 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "translate-h1-to-h2-removes-host",
+      "input": { "from": "http11", "to": "http2", "method": "GET", "target": "https://example.test/a", "fields": [{ "name_hex": "686F7374", "value_hex": "6578616D706C652E74657374" }, { "name_hex": "782D726571756573742D6964", "value_hex": "31" }], "body_hex": "", "trailers": [] },
+      "expected": { "outcome": "accepted", "value": { "target": "/a", "fields": [{ "name_hex": "782D726571756573742D6964", "value_hex": "31" }], "body_hex": "", "trailers": [] } }
+    },
+    {
+      "id": "translate-h2-to-h1-adds-host",
+      "input": { "from": "http2", "to": "http11", "method": "GET", "target": "https://example.test:8443/a", "fields": [{ "name_hex": "782D726571756573742D6964", "value_hex": "31" }], "body_hex": "", "trailers": [] },
+      "expected": { "outcome": "accepted", "value": { "target": "/a", "fields": [{ "name_hex": "686F7374", "value_hex": "6578616D706C652E746573743A38343433" }, { "name_hex": "782D726571756573742D6964", "value_hex": "31" }], "body_hex": "", "trailers": [] } }
+    },
+    {
+      "id": "translate-h1-hop-fields-removed-in-authored-order",
+      "input": { "from": "http11", "to": "http2", "method": "GET", "target": "http://example.test/", "fields": [{ "name_hex": "686F7374", "value_hex": "6578616D706C652E74657374" }, { "name_hex": "636F6E6E656374696F6E", "value_hex": "782D686F702C206B6565702D616C697665" }, { "name_hex": "782D686F70", "value_hex": "736563726574" }, { "name_hex": "782D656E642D746F2D656E64", "value_hex": "61" }, { "name_hex": "782D656E642D746F2D656E64", "value_hex": "62" }], "body_hex": "", "trailers": [] },
+      "expected": { "outcome": "accepted", "value": { "target": "/", "fields": [{ "name_hex": "782D656E642D746F2D656E64", "value_hex": "61" }, { "name_hex": "782D656E642D746F2D656E64", "value_hex": "62" }], "body_hex": "", "trailers": [] } }
+    },
+    {
+      "id": "translate-trailers-preserve-order-and-duplicates",
+      "input": { "from": "http11", "to": "http2", "method": "POST", "target": "https://example.test/upload", "fields": [{ "name_hex": "686F7374", "value_hex": "6578616D706C652E74657374" }], "body_hex": "74657374", "trailers": [{ "name_hex": "782D73756D", "value_hex": "31" }, { "name_hex": "782D73756D", "value_hex": "32" }] },
+      "expected": { "outcome": "accepted", "value": { "target": "/upload", "fields": [], "body_hex": "74657374", "trailers": [{ "name_hex": "782D73756D", "value_hex": "31" }, { "name_hex": "782D73756D", "value_hex": "32" }] } }
+    },
+    {
+      "id": "translate-h2-te-nontrailers-rejected",
+      "input": { "from": "http2", "to": "http11", "method": "POST", "target": "https://example.test/", "fields": [{ "name_hex": "7465", "value_hex": "677A6970" }], "body_hex": "", "trailers": [] },
+      "expected": { "outcome": "rejected", "error": "invalid_te_field" }
+    }
+  ]
+}

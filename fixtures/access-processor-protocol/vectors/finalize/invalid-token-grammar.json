@@ -1,0 +1,17 @@
+{
+  "message": "finalize",
+  "name": "invalid-token-grammar",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_finalization",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "commit",
+    "unit_id": "unit_01",
+    "final_revision": 3,
+    "final_revision_token": "zz",
+    "forwarding_outcome": "publication_started"
+  }
+}

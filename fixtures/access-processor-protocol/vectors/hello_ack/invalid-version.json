@@ -1,0 +1,33 @@
+{
+  "message": "hello_ack",
+  "name": "invalid-version",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unsupported_version",
+  "metadata": {
+    "type": "hello_ack",
+    "processing_protocol_version": 1,
+    "session_family_id": "family_cfg42_screen",
+    "physical_session_id": "sess_01",
+    "receiver_instance_id": "screen-a",
+    "accepted_bindings": [
+      "http-screen",
+      "stream-screen"
+    ],
+    "limits": {
+      "metadata_bytes": 65536,
+      "attachment_count": 32,
+      "attachment_bytes_each": 8388608,
+      "attachment_bytes_total": 16777216,
+      "in_flight": 128,
+      "finalize_in_flight": 0,
+      "in_flight_bytes": 268435456
+    },
+    "accepted_required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "whole_unit_replacement"
+    ],
+    "accepted_scope_contracts": []
+  }
+}

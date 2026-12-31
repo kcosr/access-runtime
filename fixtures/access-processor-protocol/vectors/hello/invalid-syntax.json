@@ -1,0 +1,8 @@
+{
+  "message": "hello",
+  "name": "invalid-syntax",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_json",
+  "metadata_text": "{\"type\":\"hello\","
+}

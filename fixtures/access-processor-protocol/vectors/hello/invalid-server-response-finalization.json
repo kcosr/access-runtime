@@ -1,0 +1,67 @@
+{
+  "message": "hello",
+  "name": "invalid-server-response-finalization",
+  "description": "Server-direction bindings cannot require operation finalization.",
+  "expected": "invalid",
+  "expected_error": "invalid_binding",
+  "metadata": {
+    "type": "hello",
+    "processing_protocol_versions": [
+      2
+    ],
+    "session": {
+      "family_id": "family_response_finalization",
+      "physical_id": "session_response_finalization",
+      "class": "active"
+    },
+    "caller": {
+      "instance_id": "proxy-a",
+      "processor_configuration_id": "pcfg-response-finalization",
+      "processor_instance_generation": "pinst-1"
+    },
+    "limits": {
+      "metadata_bytes": 65536,
+      "attachment_count": 32,
+      "attachment_bytes_each": 8388608,
+      "attachment_bytes_total": 16777216,
+      "in_flight": 256,
+      "finalize_in_flight": 32,
+      "in_flight_bytes": 536870912
+    },
+    "required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "operation_finalization"
+    ],
+    "bindings": [
+      {
+        "id": "server-screen",
+        "operation": "content.process",
+        "events": [
+          "stream.message.server"
+        ],
+        "stages": [
+          "established_stream"
+        ],
+        "selected_headers": [],
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny"
+          ],
+          "finalization": {
+            "required": {
+              "max_durable_section_ms": 5000
+            }
+          },
+          "coverage": "optional"
+        },
+        "profile_selection": {
+          "kind": "exact",
+          "profile": "configured_adapter"
+        }
+      }
+    ],
+    "applicability_scopes": []
+  }
+}

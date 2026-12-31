@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://access-runtime.invalid/processor-jsonl-v1/request.schema.json",
+  "$defs": {
+    "identifier": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[!-~]+$"},
+    "method": {"type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"},
+    "url": {"type": "string", "minLength": 1, "maxLength": 32768, "pattern": "^[!-~]+$"},
+    "header": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [
+        {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"},
+        {"type": "string", "maxLength": 16384, "pattern": "^[\\t -~]*$"}
+      ],
+      "items": false
+    },
+    "identity": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["state"], "properties": {"state": {"const": "anonymous"}}},
+        {"type": "object", "additionalProperties": false, "required": ["state"], "properties": {"state": {"const": "disabled"}}},
+        {
+          "type": "object", "additionalProperties": false, "required": ["state", "principal", "groups"],
+          "properties": {
+            "state": {"const": "authenticated"},
+            "principal": {
+              "type": "object", "additionalProperties": false, "required": ["authority", "id", "kind"],
+              "properties": {
+                "authority": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[0-9A-Za-z._-]+$"},
+                "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[0-9A-Za-z._@+-]+$"},
+                "kind": {"enum": ["user", "service_account", "system"]}
+              }
+            },
+            "groups": {
+              "type": "array", "maxItems": 256,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["authority", "id"],
+                "properties": {
+                  "authority": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[0-9A-Za-z._-]+$"},
+                  "id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[0-9A-Za-z._-]+$"}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "replacement_grant": {
+      "type": "object", "additionalProperties": false, "required": ["target", "representation", "max_bytes"],
+      "properties": {"target": {"const": "content"}, "representation": {"const": "canonical_identity"}, "max_bytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}}
+    },
+    "allowed_access": {
+      "type": "object", "additionalProperties": false,
+      "required": ["flows", "outputs", "finalization", "coverage", "metadata_only_unit"],
+      "properties": {
+        "flows": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["continue", "allow_terminal", "deny"]}},
+        "outputs": {"const": []},
+        "finalization": {"const": "none"},
+        "coverage": {"const": "forbidden"},
+        "metadata_only_unit": {"const": true}
+      }
+    },
+    "allowed_http": {
+      "type": "object", "additionalProperties": false,
+      "required": ["flows", "outputs", "finalization", "coverage"],
+      "properties": {
+        "flows": {"type": "array", "minItems": 1, "maxItems": 256, "uniqueItems": true, "items": {"enum": ["continue", "allow_terminal", "deny"]}},
+        "replacement": {"$ref": "#/$defs/replacement_grant"},
+        "outputs": {"const": []},
+        "finalization": {"const": "none"},
+        "coverage": {"enum": ["required", "optional", "forbidden"]}
+      }
+    },
+    "revision": {
+      "type": "object", "additionalProperties": false, "required": ["unit_id", "number", "revision_token"],
+      "properties": {"unit_id": {"$ref": "#/$defs/identifier"}, "number": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "revision_token": {"type": "string", "pattern": "^[0-9a-f]{32}$"}}
+    },
+    "access_payload": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "method", "url", "http_version", "headers", "body_availability"],
+      "properties": {
+        "kind": {"const": "access_context"}, "method": {"$ref": "#/$defs/method"}, "url": {"$ref": "#/$defs/url"}, "http_version": {"enum": ["1.0", "1.1", "2", "3"]},
+        "headers": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/header"}},
+        "upgrade": {"type": "object", "additionalProperties": false, "required": ["protocol"], "properties": {"protocol": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"}}},
+        "body_availability": {"const": "omitted"}
+      }
+    },
+    "http_payload": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "method", "url", "http_version", "headers", "trailers", "content"],
+      "properties": {
+        "kind": {"const": "http_request"}, "method": {"$ref": "#/$defs/method"}, "url": {"$ref": "#/$defs/url"}, "http_version": {"enum": ["1.0", "1.1", "2", "3"]},
+        "headers": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/header"}},
+        "trailers": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/header"}},
+        "content": {
+          "type": "object", "additionalProperties": false, "required": ["media_type", "representation", "completeness", "text"],
+          "properties": {
+            "media_type": {"type": "string", "minLength": 3, "maxLength": 255, "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+/[!#$%&'*+.^_`|~0-9a-z-]+$"}, "representation": {"const": "canonical_identity"}, "completeness": {"const": "complete"},
+            "content_codings": {"type": "array", "maxItems": 256, "items": {"const": "identity"}}, "payload_profile": {"$ref": "#/$defs/identifier"}, "text": {"type": "string"}
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "processing_protocol_version", "operation_id", "event", "stage", "rule_id", "identity", "execution_context", "remaining_budget_ms", "payload", "allowed"],
+      "properties": {
+        "type": {"const": "invoke"}, "processing_protocol_version": {"const": 2}, "operation_id": {"$ref": "#/$defs/identifier"}, "event": {"const": "access.request.context"},
+        "stage": {"enum": ["connect_request", "ordinary_http", "held_stream_head"]}, "rule_id": {"$ref": "#/$defs/identifier"}, "identity": {"$ref": "#/$defs/identity"},
+        "execution_context": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]{0,63}$"}, "remaining_budget_ms": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "payload": {"$ref": "#/$defs/access_payload"}, "allowed": {"$ref": "#/$defs/allowed_access"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "processing_protocol_version", "operation_id", "event", "stage", "rule_id", "identity", "execution_context", "remaining_budget_ms", "current_revision", "payload", "allowed"],
+      "properties": {
+        "type": {"const": "invoke"}, "processing_protocol_version": {"const": 2}, "operation_id": {"$ref": "#/$defs/identifier"}, "event": {"const": "http.request.unit"},
+        "stage": {"const": "ordinary_http"}, "rule_id": {"$ref": "#/$defs/identifier"}, "identity": {"$ref": "#/$defs/identity"},
+        "execution_context": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]{0,63}$"}, "remaining_budget_ms": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "current_revision": {"$ref": "#/$defs/revision"}, "payload": {"$ref": "#/$defs/http_payload"}, "allowed": {"$ref": "#/$defs/allowed_http"}
+      }
+    }
+  ]
+}

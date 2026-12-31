@@ -1,0 +1,19 @@
+{
+  "message": "result",
+  "name": "invalid-rejected-permanent-retry-hint",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_result",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_obs_06",
+    "outcome": "rejected_permanent",
+    "error": {
+      "code": "adapter_unsupported",
+      "retry_after_ms": 1
+    },
+    "attachments": []
+  }
+}

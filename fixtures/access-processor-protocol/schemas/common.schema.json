@@ -1,0 +1,979 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Semantic processor protocol v2 shared definitions",
+  "description": "Shared bounded value grammars and objects. Cross-field and host-language invariants remain enforced by the strict decoders.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[!-~]{1,128}$",
+      "description": "1-128 printable non-space ASCII bytes."
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "description": "Registered code: [a-z][a-z0-9_]* up to 64 bytes."
+    },
+    "version": {
+      "type": "integer",
+      "const": 2
+    },
+    "safeInteger": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positiveSafeInteger": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "headerName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]{1,256}$"
+    },
+    "headerValue": {
+      "type": "string",
+      "maxLength": 16384,
+      "pattern": "^[\\t -~]{0,16384}$"
+    },
+    "header": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "common.schema.json#/$defs/headerName"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/headerValue"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "headers": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/header"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^[!-~]{1,32768}$"
+    },
+    "mediaType": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]{1,64}/[!#$%&'*+.^_`|~0-9a-z-]{1,64}$"
+    },
+    "coding": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]{1,64}$"
+    },
+    "codings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/coding"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "revisionToken": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "128-bit random value as lowercase hex."
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "unit_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "number": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "revision_token": {
+          "$ref": "common.schema.json#/$defs/revisionToken"
+        }
+      },
+      "required": [
+        "unit_id",
+        "number",
+        "revision_token"
+      ],
+      "additionalProperties": false
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "content.process",
+        "traffic.observe"
+      ]
+    },
+    "sessionClass": {
+      "type": "string",
+      "enum": [
+        "active",
+        "observe"
+      ]
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "access.request.context",
+        "http.request.unit",
+        "http.request.head",
+        "http.request.body_chunk",
+        "http.request.trailers",
+        "http.request.source_complete",
+        "http.request.view_complete",
+        "http.response.unit",
+        "http.response.head",
+        "http.response.body_chunk",
+        "http.response.trailers",
+        "http.response.source_complete",
+        "http.response.view_complete",
+        "stream.message.client",
+        "stream.message.server",
+        "stream.source_complete.client",
+        "stream.source_complete.server",
+        "stream.view_complete.client",
+        "stream.view_complete.server",
+        "exchange.delivery_complete"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "connect_request",
+        "ordinary_http",
+        "held_stream_head",
+        "established_stream",
+        "response_head_uncommitted"
+      ]
+    },
+    "flow": {
+      "type": "string",
+      "enum": [
+        "continue",
+        "allow_terminal",
+        "deny",
+        "synthesize"
+      ]
+    },
+    "representation": {
+      "type": "string",
+      "enum": [
+        "canonical_identity",
+        "preserved_content_coded",
+        "logical_message"
+      ]
+    },
+    "replacementGrant": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "const": "content"
+        },
+        "representation": {
+          "type": "string",
+          "enum": [
+            "canonical_identity",
+            "logical_message"
+          ]
+        },
+        "max_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        }
+      },
+      "required": [
+        "target",
+        "representation",
+        "max_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "syntheticKind": {
+      "type": "string",
+      "enum": [
+        "http.response",
+        "stream.server_messages"
+      ]
+    },
+    "outputType": {
+      "type": "string",
+      "enum": [
+        "bearer",
+        "basic_component",
+        "custom_header",
+        "opaque"
+      ]
+    },
+    "outputGrant": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "type": {
+          "$ref": "common.schema.json#/$defs/outputType"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "max_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        }
+      },
+      "required": [
+        "slot",
+        "type",
+        "sensitive",
+        "max_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "finalizationGrant": {
+      "oneOf": [
+        {
+          "const": "none"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "object",
+              "properties": {
+                "max_durable_section_ms": {
+                  "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+                }
+              },
+              "required": [
+                "max_durable_section_ms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "required"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "coverageRequirement": {
+      "type": "string",
+      "enum": [
+        "required",
+        "optional",
+        "forbidden",
+        "when_supported"
+      ]
+    },
+    "allowedEffects": {
+      "type": "object",
+      "properties": {
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/flow"
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "replacement": {
+          "$ref": "common.schema.json#/$defs/replacementGrant"
+        },
+        "synthetic": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/syntheticKind"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/outputGrant"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "finalization": {
+          "$ref": "common.schema.json#/$defs/finalizationGrant"
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/coverageRequirement"
+        },
+        "metadata_only_unit": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "flows",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "observationView": {
+      "type": "string",
+      "enum": [
+        "normalized_downstream",
+        "effective_upstream",
+        "provider_source",
+        "redacted_upstream",
+        "effective_downstream"
+      ]
+    },
+    "feature": {
+      "type": "string",
+      "enum": [
+        "cancellation",
+        "graceful_shutdown",
+        "whole_unit_replacement",
+        "terminal_allow",
+        "typed_outputs",
+        "operation_finalization",
+        "metadata_only_unit",
+        "best_effort_observation",
+        "durable_acknowledgement",
+        "metadata_only_observation",
+        "synthetic_observation",
+        "scoped_applicability",
+        "audit_enforcement"
+      ]
+    },
+    "sessionLimits": {
+      "type": "object",
+      "properties": {
+        "metadata_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "attachment_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "attachment_bytes_each": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "attachment_bytes_total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "in_flight": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        },
+        "finalize_in_flight": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "in_flight_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        }
+      },
+      "required": [
+        "metadata_bytes",
+        "attachment_count",
+        "attachment_bytes_each",
+        "attachment_bytes_total",
+        "in_flight",
+        "finalize_in_flight",
+        "in_flight_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "attachmentKind": {
+      "type": "string",
+      "enum": [
+        "content",
+        "sensitive_output",
+        "synthetic"
+      ]
+    },
+    "attachmentDescriptor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/attachmentKind"
+        },
+        "length": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "length"
+      ],
+      "additionalProperties": false
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/attachmentDescriptor"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "downstream",
+        "upstream",
+        "proxy"
+      ]
+    },
+    "httpVersion": {
+      "type": "string",
+      "enum": [
+        "1.0",
+        "1.1",
+        "2",
+        "3"
+      ]
+    },
+    "framingProfile": {
+      "type": "string",
+      "enum": [
+        "websocket",
+        "connect",
+        "grpc",
+        "sse",
+        "length_delimited"
+      ]
+    },
+    "messageType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "binary"
+      ]
+    },
+    "completeness": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "truncated",
+        "omitted"
+      ]
+    },
+    "publicationState": {
+      "type": "string",
+      "enum": [
+        "head_uncommitted",
+        "message_uncommitted",
+        "published"
+      ]
+    },
+    "sourceOutcome": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "truncated",
+        "transport_failure",
+        "policy_cancelled"
+      ]
+    },
+    "observationIntegrity": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "gap"
+      ]
+    },
+    "activeBinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation": {
+          "const": "content.process"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/event"
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/stage"
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "selected_headers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/headerName"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "allowed": {
+          "$ref": "common.schema.json#/$defs/allowedEffects"
+        },
+        "profile_selection": {
+          "$ref": "common.schema.json#/$defs/activeProfileSelection"
+        },
+        "enforcement": {
+          "enum": [
+            "enforce",
+            "audit"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "events",
+        "stages",
+        "selected_headers",
+        "allowed",
+        "profile_selection"
+      ],
+      "additionalProperties": false
+    },
+    "observeBinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation": {
+          "const": "traffic.observe"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/event"
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/stage"
+          },
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "payload_profile": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "selected_headers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/headerName"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/observationView"
+        },
+        "delivery": {
+          "const": "best_effort"
+        },
+        "metadata_only": {
+          "type": "boolean"
+        },
+        "include_synthetic": {
+          "type": "boolean"
+        },
+        "acknowledgement": {
+          "type": "string",
+          "enum": [
+            "processed",
+            "durable"
+          ]
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+            },
+            "bytes": {
+              "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+            }
+          },
+          "required": [
+            "events",
+            "bytes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "events",
+        "stages",
+        "selected_headers",
+        "delivery",
+        "metadata_only",
+        "include_synthetic",
+        "acknowledgement",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/activeBinding"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/observeBinding"
+        }
+      ]
+    },
+    "activeProfileSelection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unprofiled"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "exact"
+            },
+            "profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "kind",
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "receiver_scope"
+            },
+            "scope_binding_id": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "kind",
+            "scope_binding_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "unknownPolicy": {
+      "enum": [
+        "deny",
+        "continue"
+      ]
+    },
+    "applicabilityUnitKind": {
+      "enum": [
+        "http_request",
+        "http_response",
+        "stream_message",
+        "stream_head"
+      ]
+    },
+    "applicabilityContext": {
+      "type": "object",
+      "properties": {
+        "scope_binding_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "receiver_policy_generation": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "unit_kind": {
+          "$ref": "common.schema.json#/$defs/applicabilityUnitKind"
+        }
+      },
+      "required": [
+        "scope_binding_id",
+        "receiver_policy_generation",
+        "unit_kind"
+      ],
+      "additionalProperties": false
+    },
+    "applicabilityDecision": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "supported"
+            },
+            "profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "kind",
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "outside_scope"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/code"
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "needs_content"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/code"
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unknown"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/code"
+            },
+            "action": {
+              "$ref": "common.schema.json#/$defs/unknownPolicy"
+            }
+          },
+          "required": [
+            "kind",
+            "reason",
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scopeTransportGrant": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "$ref": "common.schema.json#/$defs/event"
+        },
+        "representation": {
+          "$ref": "common.schema.json#/$defs/representation"
+        },
+        "framing": {
+          "$ref": "common.schema.json#/$defs/framingProfile"
+        },
+        "message_type": {
+          "$ref": "common.schema.json#/$defs/messageType"
+        },
+        "message_coding": {
+          "$ref": "common.schema.json#/$defs/coding"
+        },
+        "max_input_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        },
+        "max_output_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        }
+      },
+      "required": [
+        "event",
+        "representation",
+        "max_input_bytes",
+        "max_output_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "scopeParserContract": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "event": {
+          "$ref": "common.schema.json#/$defs/event"
+        },
+        "representation": {
+          "$ref": "common.schema.json#/$defs/representation"
+        },
+        "framing": {
+          "$ref": "common.schema.json#/$defs/framingProfile"
+        },
+        "message_type": {
+          "$ref": "common.schema.json#/$defs/messageType"
+        },
+        "message_coding": {
+          "$ref": "common.schema.json#/$defs/coding"
+        },
+        "max_input_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        },
+        "max_output_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        },
+        "required_headers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/headerName"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "profile",
+        "event",
+        "representation",
+        "max_input_bytes",
+        "max_output_bytes",
+        "required_headers"
+      ],
+      "additionalProperties": false
+    },
+    "applicabilityScopeBinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "receiver_scope": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "context_binding_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "content_binding_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/identifier"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "transport": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/scopeTransportGrant"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "id",
+        "receiver_scope",
+        "context_binding_id",
+        "content_binding_ids",
+        "transport"
+      ],
+      "additionalProperties": false
+    },
+    "acceptedScopeContract": {
+      "type": "object",
+      "properties": {
+        "scope_binding_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "receiver_policy_generation": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "unknown": {
+          "$ref": "common.schema.json#/$defs/unknownPolicy"
+        },
+        "parsers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/scopeParserContract"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "classification_max_bytes": {
+          "$ref": "common.schema.json#/$defs/positiveSafeInteger"
+        }
+      },
+      "required": [
+        "scope_binding_id",
+        "receiver_policy_generation",
+        "unknown",
+        "parsers",
+        "classification_max_bytes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

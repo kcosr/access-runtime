@@ -1,0 +1,13 @@
+{
+  "message": "shutdown",
+  "name": "invalid-missing-mode",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "shutdown",
+    "processing_protocol_version": 2,
+    "remaining_budget_ms": 10000,
+    "reason": "reload"
+  }
+}

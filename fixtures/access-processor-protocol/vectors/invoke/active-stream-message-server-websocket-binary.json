@@ -1,0 +1,393 @@
+{
+  "message": "invoke",
+  "name": "active-stream-message-server-websocket-binary",
+  "description": "Complete unpublished server WebSocket binary message with logical-message replacement authority.",
+  "expected": "valid",
+  "metadata": {
+    "type": "invoke",
+    "processing_protocol_version": 2,
+    "binding_id": "server-screen",
+    "operation": "content.process",
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "chain_execution_id": "chain_01",
+    "exchange_id": "ex_01",
+    "step_id": "screen",
+    "event": "stream.message.server",
+    "stage": "established_stream",
+    "origin": "upstream",
+    "policy_generation": 42,
+    "rule_id": "llm-egress",
+    "identity": {
+      "state": "authenticated",
+      "principal": {
+        "authority": "workspace",
+        "id": "checked-principal",
+        "kind": "user"
+      },
+      "groups": []
+    },
+    "execution_context": "external",
+    "source": {
+      "ip": "192.0.2.10",
+      "port": 43120
+    },
+    "destination": {
+      "scheme": "https",
+      "host": "example.invalid",
+      "port": 443,
+      "url": "https://example.invalid/connect"
+    },
+    "remaining_budget_ms": 6500,
+    "provenance": {
+      "origin": "upstream",
+      "last_producer": "native:redaction",
+      "parent_revision": 1,
+      "applied_native_profiles": [
+        "known-secrets-json"
+      ]
+    },
+    "payload": {
+      "kind": "logical_message",
+      "direction": "server",
+      "framing": {
+        "profile": "websocket",
+        "profile_version": 1,
+        "message_encoding": "identity",
+        "compressed_on_wire": false
+      },
+      "envelope_kind": "data",
+      "content": {
+        "attachment": "content",
+        "media_type": "application/octet-stream",
+        "representation": "logical_message",
+        "completeness": "complete",
+        "payload_profile": "generic.websocket.server.binary@1"
+      },
+      "publication_state": "message_uncommitted",
+      "message_type": "binary"
+    },
+    "attachments": [
+      {
+        "id": "content",
+        "kind": "content",
+        "length": 1842
+      }
+    ],
+    "current_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "sequence": 4,
+    "allowed": {
+      "flows": [
+        "continue",
+        "deny"
+      ],
+      "replacement": {
+        "target": "content",
+        "representation": "logical_message",
+        "max_bytes": 8388608
+      },
+      "coverage": "optional"
+    }
+  },
+  "context": {
+    "hello": {
+      "type": "hello",
+      "processing_protocol_versions": [
+        2
+      ],
+      "session": {
+        "family_id": "family_cfg42_active",
+        "physical_id": "sess_a1",
+        "class": "active"
+      },
+      "caller": {
+        "instance_id": "proxy-a",
+        "processor_configuration_id": "pcfg-active-7",
+        "processor_instance_generation": "pinst-3"
+      },
+      "limits": {
+        "metadata_bytes": 65536,
+        "attachment_count": 32,
+        "attachment_bytes_each": 8388608,
+        "attachment_bytes_total": 16777216,
+        "in_flight": 256,
+        "finalize_in_flight": 32,
+        "in_flight_bytes": 536870912
+      },
+      "required_features": [
+        "cancellation",
+        "graceful_shutdown",
+        "whole_unit_replacement",
+        "terminal_allow",
+        "typed_outputs",
+        "operation_finalization",
+        "metadata_only_unit"
+      ],
+      "bindings": [
+        {
+          "id": "http-screen",
+          "operation": "content.process",
+          "events": [
+            "http.request.unit"
+          ],
+          "stages": [
+            "ordinary_http"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny",
+              "synthesize"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "canonical_identity",
+              "max_bytes": 8388608
+            },
+            "synthetic": [
+              "http.response"
+            ],
+            "outputs": [],
+            "finalization": "none",
+            "coverage": "required"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "configured_adapter"
+          }
+        },
+        {
+          "id": "stream-screen",
+          "operation": "content.process",
+          "events": [
+            "stream.message.client"
+          ],
+          "stages": [
+            "held_stream_head",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny",
+              "synthesize"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "logical_message",
+              "max_bytes": 8388608
+            },
+            "synthetic": [
+              "http.response",
+              "stream.server_messages"
+            ],
+            "outputs": [],
+            "finalization": "none",
+            "coverage": "required"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "configured_adapter"
+          }
+        },
+        {
+          "id": "connect-gate",
+          "operation": "content.process",
+          "events": [
+            "access.request.context"
+          ],
+          "stages": [
+            "connect_request"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny",
+              "synthesize"
+            ],
+            "synthetic": [
+              "http.response"
+            ],
+            "outputs": [],
+            "finalization": "none",
+            "coverage": "forbidden",
+            "metadata_only_unit": true
+          },
+          "profile_selection": {
+            "kind": "unprofiled"
+          }
+        },
+        {
+          "id": "response-screen",
+          "operation": "content.process",
+          "events": [
+            "http.response.unit"
+          ],
+          "stages": [
+            "response_head_uncommitted"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny",
+              "synthesize"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "canonical_identity",
+              "max_bytes": 8388608
+            },
+            "synthetic": [
+              "http.response"
+            ],
+            "outputs": [],
+            "finalization": "none",
+            "coverage": "optional"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "configured_adapter"
+          }
+        },
+        {
+          "id": "server-screen",
+          "operation": "content.process",
+          "events": [
+            "stream.message.server"
+          ],
+          "stages": [
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "logical_message",
+              "max_bytes": 8388608
+            },
+            "coverage": "optional"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "generic.websocket.server.binary@1"
+          }
+        },
+        {
+          "id": "http-policy",
+          "operation": "content.process",
+          "events": [
+            "http.request.unit"
+          ],
+          "stages": [
+            "ordinary_http"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "allow_terminal",
+              "deny"
+            ],
+            "replacement": {
+              "target": "content",
+              "representation": "canonical_identity",
+              "max_bytes": 8388608
+            },
+            "outputs": [
+              {
+                "slot": "origin_bearer",
+                "type": "bearer",
+                "sensitive": true,
+                "max_bytes": 4096
+              }
+            ],
+            "finalization": "none",
+            "coverage": "required"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "configured_adapter"
+          }
+        },
+        {
+          "id": "usage-policy",
+          "operation": "content.process",
+          "events": [
+            "http.request.unit",
+            "stream.message.client"
+          ],
+          "stages": [
+            "ordinary_http",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "allowed": {
+            "flows": [
+              "continue",
+              "deny"
+            ],
+            "outputs": [],
+            "finalization": {
+              "required": {
+                "max_durable_section_ms": 5000
+              }
+            },
+            "coverage": "optional"
+          },
+          "profile_selection": {
+            "kind": "exact",
+            "profile": "configured_adapter"
+          }
+        }
+      ],
+      "applicability_scopes": []
+    },
+    "hello_ack": {
+      "type": "hello_ack",
+      "processing_protocol_version": 2,
+      "session_family_id": "family_cfg42_active",
+      "physical_session_id": "sess_a1",
+      "receiver_instance_id": "receiver-a",
+      "accepted_bindings": [
+        "http-screen",
+        "stream-screen",
+        "connect-gate",
+        "response-screen",
+        "server-screen",
+        "http-policy",
+        "usage-policy"
+      ],
+      "limits": {
+        "metadata_bytes": 65536,
+        "attachment_count": 32,
+        "attachment_bytes_each": 8388608,
+        "attachment_bytes_total": 16777216,
+        "in_flight": 256,
+        "finalize_in_flight": 32,
+        "in_flight_bytes": 536870912
+      },
+      "accepted_required_features": [
+        "cancellation",
+        "graceful_shutdown",
+        "whole_unit_replacement",
+        "terminal_allow",
+        "typed_outputs",
+        "operation_finalization",
+        "metadata_only_unit"
+      ],
+      "accepted_scope_contracts": []
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "message": "result",
+  "name": "invalid-duplicate-key",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "duplicate_key",
+  "metadata_text": "{\"type\":\"result\",\"outcome\":\"failure\",\"outcome\":\"failure\"}"
+}

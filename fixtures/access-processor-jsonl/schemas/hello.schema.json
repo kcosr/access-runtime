@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://access-runtime.invalid/processor-jsonl-v1/hello.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "processing_protocol_version", "profile", "limits"],
+  "properties": {
+    "type": {"const": "hello"},
+    "processing_protocol_version": {"const": 2},
+    "profile": {"const": "processor_jsonl_v1"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_metadata_bytes", "max_inline_body_bytes", "max_replacement_bytes", "max_request_line_bytes", "max_result_line_bytes"],
+      "properties": {
+        "max_metadata_bytes": {"type": "integer", "minimum": 1, "maximum": 65536},
+        "max_inline_body_bytes": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "max_replacement_bytes": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "max_request_line_bytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "max_result_line_bytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}
+      }
+    }
+  }
+}

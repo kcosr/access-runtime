@@ -1,0 +1,84 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "literal-overlap-authored-external",
+      "replacement": "5B4D41534B45445D",
+      "rules": [
+        { "literals": ["616263", "6263646566"], "external_literals": ["636465"], "expressions": [], "payloads": "both" }
+      ],
+      "input": "616263646566",
+      "class": "text",
+      "limit": 128,
+      "expected": { "outcome": "redacted", "bytes": "5B4D41534B45445D", "replacements": 1 }
+    },
+    {
+      "id": "payload-class-selection-text",
+      "replacement": "58",
+      "rules": [
+        { "literals": ["74657874"], "external_literals": [], "expressions": [], "payloads": "text" },
+        { "literals": ["62696E617279"], "external_literals": [], "expressions": [], "payloads": "binary" }
+      ],
+      "input": "746578742062696E617279",
+      "class": "text",
+      "limit": 128,
+      "expected": { "outcome": "redacted", "bytes": "582062696E617279", "replacements": 1 }
+    },
+    {
+      "id": "payload-class-selection-binary",
+      "replacement": "58",
+      "rules": [
+        { "literals": ["74657874"], "external_literals": [], "expressions": [], "payloads": "text" },
+        { "literals": ["62696E617279"], "external_literals": [], "expressions": [], "payloads": "binary" }
+      ],
+      "input": "746578742062696E617279",
+      "class": "binary",
+      "limit": 128,
+      "expected": { "outcome": "redacted", "bytes": "746578742058", "replacements": 1 }
+    },
+    {
+      "id": "literal-then-original-expressions",
+      "replacement": "58",
+      "rules": [
+        { "literals": ["736563726574"], "external_literals": [], "expressions": ["token-[0-9]+", "id_[a-z]+"], "payloads": "text" }
+      ],
+      "input": "73656372657420746F6B656E2D31322069645F616263",
+      "class": "text",
+      "limit": 128,
+      "expected": { "outcome": "redacted", "bytes": "5820582058", "replacements": 3 }
+    },
+    {
+      "id": "replacement-is-not-recursively-scanned",
+      "replacement": "5245444143544544",
+      "rules": [
+        { "literals": ["43524544454E5449414C"], "external_literals": [], "expressions": ["REDACTED"], "payloads": "text" }
+      ],
+      "input": "746F6B656E3D43524544454E5449414C",
+      "class": "text",
+      "limit": 128,
+      "expected": { "outcome": "redacted", "bytes": "746F6B656E3D5245444143544544", "replacements": 1 }
+    },
+    {
+      "id": "invalid-explicit-text",
+      "replacement": "58",
+      "rules": [
+        { "literals": ["61"], "external_literals": [], "expressions": [], "payloads": "both" }
+      ],
+      "input": "FF61",
+      "class": "text",
+      "limit": 128,
+      "expected": { "outcome": "invalid_text" }
+    },
+    {
+      "id": "replacement-expansion-limit",
+      "replacement": "30313233343536373839",
+      "rules": [
+        { "literals": ["61"], "external_literals": [], "expressions": [], "payloads": "both" }
+      ],
+      "input": "61616161",
+      "class": "text",
+      "limit": 16,
+      "expected": { "outcome": "payload_too_large" }
+    }
+  ]
+}

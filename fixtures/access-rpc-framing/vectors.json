@@ -1,0 +1,113 @@
+{
+  "fixture_protocol": "TFRM",
+  "wire_version": 1,
+  "vectors": [
+    {
+      "name": "request",
+      "hex": "5446524d01010000000772657175657374",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_body_hex": "72657175657374"
+    },
+    {
+      "name": "response",
+      "hex": "5446524d010200000008726573706f6e7365",
+      "expected_kind": "response",
+      "max_body_bytes": 64,
+      "expected_body_hex": "726573706f6e7365"
+    }
+  ],
+  "invalid_vectors": [
+    {
+      "name": "wrong-magic",
+      "hex": "0056524d01010000000161",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "wrong_magic"
+    },
+    {
+      "name": "wrong-version",
+      "hex": "5446524d02010000000161",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "wrong_version"
+    },
+    {
+      "name": "wrong-kind",
+      "hex": "5446524d01020000000161",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "wrong_kind"
+    },
+    {
+      "name": "zero-length",
+      "hex": "5446524d010100000000",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "empty_body"
+    },
+    {
+      "name": "over-limit",
+      "hex": "5446524d0101000000026162",
+      "expected_kind": "request",
+      "max_body_bytes": 1,
+      "expected_error": "body_too_large"
+    },
+    {
+      "name": "truncated-header",
+      "hex": "5446524d01",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "early-eof",
+      "hex": "5446524d0101000000046162",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "trailing-byte",
+      "hex": "5446524d0101000000016162",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "trailing_data"
+    },
+    {
+      "name": "second-frame",
+      "hex": "5446524d010100000001615446524d01010000000162",
+      "expected_kind": "request",
+      "max_body_bytes": 64,
+      "expected_error": "trailing_data"
+    },
+    {
+      "name": "response-early-eof",
+      "hex": "5446524d0102000000046162",
+      "expected_kind": "response",
+      "max_body_bytes": 64,
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "response-request-tagged-wrong-kind",
+      "hex": "5446524d01010000000161",
+      "expected_kind": "response",
+      "max_body_bytes": 64,
+      "expected_error": "wrong_kind"
+    },
+    {
+      "name": "response-trailing-byte",
+      "hex": "5446524d0102000000016162",
+      "expected_kind": "response",
+      "max_body_bytes": 64,
+      "expected_error": "trailing_data"
+    },
+    {
+      "name": "response-second-frame",
+      "hex": "5446524d010200000001615446524d01020000000162",
+      "expected_kind": "response",
+      "max_body_bytes": 64,
+      "expected_error": "trailing_data"
+    }
+  ]
+}

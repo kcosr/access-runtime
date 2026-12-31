@@ -1,0 +1,16 @@
+{
+  "message": "shutdown_ack",
+  "name": "invalid-missing-finalizations",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "shutdown_ack",
+    "processing_protocol_version": 2,
+    "operations": {
+      "completed": 12,
+      "cancelled": 1,
+      "pending": 0
+    }
+  }
+}

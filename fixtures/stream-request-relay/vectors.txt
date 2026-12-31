@@ -1,0 +1,6 @@
+# profile|message-coding|envelope-hex|expected-payload-hex-or-error
+grpc|identity|0000000003666f6f|666f6f
+connect|identity|0000000000|
+connect|identity|0200000000|invalid_envelope_flags
+grpc|identity|0100000000|message_coding_mismatch
+grpc|gzip|01000000036e6f74|malformed_compressed_message

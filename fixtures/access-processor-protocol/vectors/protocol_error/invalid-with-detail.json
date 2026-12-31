@@ -1,0 +1,14 @@
+{
+  "message": "protocol_error",
+  "name": "invalid-with-detail",
+  "description": "Protocol errors never echo raw parser data.",
+  "expected": "invalid",
+  "expected_error": "unknown_field",
+  "metadata": {
+    "type": "protocol_error",
+    "processing_protocol_version": 2,
+    "code": "invalid_correlation",
+    "fatal": true,
+    "detail": "expected value at line 1 column 2"
+  }
+}

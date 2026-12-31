@@ -1,0 +1,36 @@
+[package]
+name = "access-flow-tls"
+description = "Product-neutral TLS channel contracts for AW Access Flow"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+access-async-contracts.workspace = true
+access-flow.workspace = true
+access-flow-relay = { path = "../access-flow-relay", version = "=0.4.1" }
+access-tls-trust.workspace = true
+idna.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+rustls-webpki.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+x509-cert = { workspace = true, features = ["hazmat"] }
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[dev-dependencies]
+access-identity.workspace = true
+access-tls-trust = { workspace = true, features = ["conformance-fixtures"] }
+base64.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "result.schema.json",
+  "title": "result",
+  "$defs": {
+    "synthetic": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "http.response"
+            },
+            "status": {
+              "type": "integer",
+              "minimum": 200,
+              "maximum": 599
+            },
+            "headers": {
+              "$ref": "common.schema.json#/$defs/headers"
+            },
+            "body": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "connection": {
+              "type": "string",
+              "enum": [
+                "keep_alive",
+                "close"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "status",
+            "headers",
+            "connection"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "stream.server_messages"
+            },
+            "profile": {
+              "$ref": "common.schema.json#/$defs/framingProfile"
+            },
+            "messages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "attachment": {
+                    "$ref": "common.schema.json#/$defs/identifier"
+                  },
+                  "message_type": {
+                    "$ref": "common.schema.json#/$defs/messageType"
+                  }
+                },
+                "required": [
+                  "attachment"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "after": {
+              "type": "string",
+              "enum": [
+                "keep_open",
+                "close"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "profile",
+            "messages",
+            "after"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "basis_revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        },
+        "outcome": {
+          "const": "effects"
+        },
+        "flow": {
+          "$ref": "common.schema.json#/$defs/flow"
+        },
+        "replacement": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "const": "content"
+            },
+            "attachment": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            },
+            "representation": {
+              "type": "string",
+              "enum": [
+                "canonical_identity",
+                "logical_message"
+              ]
+            }
+          },
+          "required": [
+            "target",
+            "attachment",
+            "representation"
+          ],
+          "additionalProperties": false
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "$ref": "common.schema.json#/$defs/identifier"
+              },
+              "attachment": {
+                "$ref": "common.schema.json#/$defs/identifier"
+              }
+            },
+            "required": [
+              "slot",
+              "attachment"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "prepared": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "opaque",
+                "malformed",
+                "unsupported"
+              ]
+            },
+            "profile": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "reason_code": {
+          "$ref": "common.schema.json#/$defs/code"
+        },
+        "synthetic": {
+          "$ref": "#/$defs/synthetic"
+        },
+        "attachments": {
+          "$ref": "common.schema.json#/$defs/attachments"
+        },
+        "applicability": {
+          "$ref": "common.schema.json#/$defs/applicabilityDecision"
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "event_id",
+        "operation_id",
+        "outcome",
+        "flow",
+        "attachments"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "basis_revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        },
+        "outcome": {
+          "const": "failure"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "common.schema.json#/$defs/code"
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "retryable"
+          ],
+          "additionalProperties": false
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "event_id",
+        "operation_id",
+        "outcome",
+        "error",
+        "attachments"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "outcome": {
+          "const": "processed"
+        },
+        "reason_code": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/code"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "event_id",
+        "operation_id",
+        "outcome",
+        "reason_code",
+        "attachments"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "outcome": {
+          "const": "rejected_retryable"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "common.schema.json#/$defs/code"
+            },
+            "retry_after_ms": {
+              "$ref": "common.schema.json#/$defs/safeInteger"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "event_id",
+        "operation_id",
+        "outcome",
+        "error",
+        "attachments"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "outcome": {
+          "const": "rejected_permanent"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "common.schema.json#/$defs/code"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "event_id",
+        "operation_id",
+        "outcome",
+        "error",
+        "attachments"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

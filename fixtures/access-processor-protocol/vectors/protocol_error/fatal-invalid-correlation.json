@@ -1,0 +1,12 @@
+{
+  "message": "protocol_error",
+  "name": "fatal-invalid-correlation",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "protocol_error",
+    "processing_protocol_version": 2,
+    "code": "invalid_correlation",
+    "fatal": true
+  }
+}

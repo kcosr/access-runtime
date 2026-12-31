@@ -1,0 +1,71 @@
+{
+  "message": "invoke",
+  "name": "invalid-observe-missing-sequence",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_invocation",
+  "metadata": {
+    "type": "invoke",
+    "processing_protocol_version": 2,
+    "binding_id": "usage-response",
+    "operation": "traffic.observe",
+    "event_id": "ev_01",
+    "operation_id": "op_obs_06",
+    "exchange_id": "ex_01",
+    "event": "http.response.head",
+    "stage": "ordinary_http",
+    "origin": "upstream",
+    "policy_generation": 42,
+    "rule_id": "llm-egress",
+    "identity": {
+      "state": "authenticated",
+      "principal": {
+        "authority": "workspace",
+        "id": "checked-principal",
+        "kind": "user"
+      },
+      "groups": []
+    },
+    "execution_context": "external",
+    "source": {
+      "ip": "192.0.2.10",
+      "port": 43120
+    },
+    "destination": {
+      "scheme": "https",
+      "host": "example.invalid",
+      "port": 443,
+      "url": "https://example.invalid/connect"
+    },
+    "provenance": {
+      "origin": "upstream",
+      "last_producer": "native:redaction",
+      "parent_revision": 1,
+      "applied_native_profiles": [
+        "known-secrets-json"
+      ]
+    },
+    "payload": {
+      "kind": "http_head",
+      "direction": "response",
+      "status": 200,
+      "http_version": "2",
+      "headers": [
+        [
+          "content-type",
+          "text/event-stream"
+        ]
+      ],
+      "representation": {
+        "representation": "preserved_content_coded",
+        "media_type": "text/event-stream",
+        "content_codings": [
+          "gzip"
+        ]
+      }
+    },
+    "attachments": [],
+    "view": "provider_source",
+    "source_attempt_id": "att_01"
+  }
+}

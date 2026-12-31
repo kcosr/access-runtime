@@ -1,0 +1,16 @@
+{
+  "message": "finalize",
+  "name": "invalid-commit-missing-token",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "commit",
+    "unit_id": "unit_01",
+    "final_revision": 3,
+    "forwarding_outcome": "publication_started"
+  }
+}

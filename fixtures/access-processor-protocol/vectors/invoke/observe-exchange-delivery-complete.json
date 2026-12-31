@@ -1,0 +1,289 @@
+{
+  "message": "invoke",
+  "name": "observe-exchange-delivery-complete",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "invoke",
+    "processing_protocol_version": 2,
+    "binding_id": "usage-delivery",
+    "operation": "traffic.observe",
+    "event_id": "ev_01",
+    "operation_id": "op_obs_15",
+    "exchange_id": "ex_01",
+    "event": "exchange.delivery_complete",
+    "stage": "ordinary_http",
+    "origin": "proxy",
+    "policy_generation": 42,
+    "rule_id": "llm-egress",
+    "identity": {
+      "state": "authenticated",
+      "principal": {
+        "authority": "workspace",
+        "id": "checked-principal",
+        "kind": "user"
+      },
+      "groups": []
+    },
+    "execution_context": "external",
+    "source": {
+      "ip": "192.0.2.10",
+      "port": 43120
+    },
+    "destination": {
+      "scheme": "https",
+      "host": "example.invalid",
+      "port": 443,
+      "url": "https://example.invalid/connect"
+    },
+    "provenance": {
+      "origin": "upstream",
+      "last_producer": "native:relay"
+    },
+    "payload": {
+      "kind": "delivery_complete",
+      "delivery_outcome": "delivered",
+      "final_provenance": {
+        "origin": "upstream",
+        "last_producer": "native:relay",
+        "parent_revision": 0
+      }
+    },
+    "attachments": [],
+    "source_attempt_id": "source-1"
+  },
+  "context": {
+    "hello": {
+      "type": "hello",
+      "processing_protocol_versions": [
+        2
+      ],
+      "session": {
+        "family_id": "family_cfg42_usage",
+        "physical_id": "sess_o1",
+        "class": "observe"
+      },
+      "caller": {
+        "instance_id": "proxy-a",
+        "processor_configuration_id": "pcfg-usage-3",
+        "processor_instance_generation": "pinst-9"
+      },
+      "limits": {
+        "metadata_bytes": 65536,
+        "attachment_count": 32,
+        "attachment_bytes_each": 8388608,
+        "attachment_bytes_total": 16777216,
+        "in_flight": 256,
+        "finalize_in_flight": 32,
+        "in_flight_bytes": 536870912
+      },
+      "required_features": [
+        "graceful_shutdown",
+        "best_effort_observation",
+        "durable_acknowledgement",
+        "metadata_only_observation",
+        "synthetic_observation"
+      ],
+      "bindings": [
+        {
+          "id": "usage-request",
+          "operation": "traffic.observe",
+          "events": [
+            "http.request.unit",
+            "http.request.view_complete",
+            "stream.message.client",
+            "stream.source_complete.client"
+          ],
+          "stages": [
+            "ordinary_http",
+            "held_stream_head",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "view": "effective_upstream",
+          "delivery": "best_effort",
+          "metadata_only": true,
+          "include_synthetic": false,
+          "acknowledgement": "durable",
+          "limits": {
+            "events": 4096,
+            "bytes": 134217728
+          }
+        },
+        {
+          "id": "usage-response",
+          "operation": "traffic.observe",
+          "events": [
+            "http.response.head",
+            "http.response.body_chunk",
+            "http.response.trailers",
+            "http.response.source_complete",
+            "stream.message.server",
+            "stream.source_complete.server"
+          ],
+          "stages": [
+            "ordinary_http",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "view": "provider_source",
+          "delivery": "best_effort",
+          "metadata_only": false,
+          "include_synthetic": true,
+          "acknowledgement": "durable",
+          "limits": {
+            "events": 4096,
+            "bytes": 134217728
+          }
+        },
+        {
+          "id": "usage-delivery",
+          "operation": "traffic.observe",
+          "events": [
+            "exchange.delivery_complete"
+          ],
+          "stages": [
+            "ordinary_http",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "delivery": "best_effort",
+          "metadata_only": false,
+          "include_synthetic": false,
+          "acknowledgement": "processed",
+          "limits": {
+            "events": 4096,
+            "bytes": 134217728
+          }
+        },
+        {
+          "id": "request-source",
+          "operation": "traffic.observe",
+          "events": [
+            "http.request.head",
+            "http.request.body_chunk",
+            "http.request.trailers",
+            "http.request.source_complete"
+          ],
+          "stages": [
+            "ordinary_http",
+            "held_stream_head",
+            "established_stream"
+          ],
+          "selected_headers": [],
+          "view": "normalized_downstream",
+          "delivery": "best_effort",
+          "metadata_only": false,
+          "include_synthetic": false,
+          "acknowledgement": "processed",
+          "limits": {
+            "events": 4096,
+            "bytes": 134217728
+          }
+        },
+        {
+          "id": "response-effective",
+          "operation": "traffic.observe",
+          "events": [
+            "http.response.unit",
+            "http.response.view_complete"
+          ],
+          "stages": [
+            "response_head_uncommitted"
+          ],
+          "selected_headers": [],
+          "view": "effective_downstream",
+          "delivery": "best_effort",
+          "metadata_only": false,
+          "include_synthetic": false,
+          "acknowledgement": "processed",
+          "limits": {
+            "events": 4096,
+            "bytes": 134217728
+          }
+        }
+      ],
+      "applicability_scopes": []
+    },
+    "hello_ack": {
+      "type": "hello_ack",
+      "processing_protocol_version": 2,
+      "session_family_id": "family_cfg42_usage",
+      "physical_session_id": "sess_o1",
+      "receiver_instance_id": "usage-a",
+      "accepted_bindings": [
+        "usage-request",
+        "usage-response",
+        "usage-delivery",
+        "request-source",
+        "response-effective"
+      ],
+      "limits": {
+        "metadata_bytes": 65536,
+        "attachment_count": 32,
+        "attachment_bytes_each": 8388608,
+        "attachment_bytes_total": 16777216,
+        "in_flight": 256,
+        "finalize_in_flight": 32,
+        "in_flight_bytes": 536870912
+      },
+      "accepted_required_features": [
+        "graceful_shutdown",
+        "best_effort_observation",
+        "durable_acknowledgement",
+        "metadata_only_observation",
+        "synthetic_observation"
+      ],
+      "accepted_scope_contracts": []
+    },
+    "invocation": {
+      "type": "invoke",
+      "processing_protocol_version": 2,
+      "binding_id": "usage-delivery",
+      "operation": "traffic.observe",
+      "event_id": "ev_01",
+      "operation_id": "op_obs_15",
+      "exchange_id": "ex_01",
+      "event": "exchange.delivery_complete",
+      "stage": "ordinary_http",
+      "origin": "proxy",
+      "policy_generation": 42,
+      "rule_id": "llm-egress",
+      "identity": {
+        "state": "authenticated",
+        "principal": {
+          "authority": "workspace",
+          "id": "checked-principal",
+          "kind": "user"
+        },
+        "groups": []
+      },
+      "execution_context": "external",
+      "source": {
+        "ip": "192.0.2.10",
+        "port": 43120
+      },
+      "destination": {
+        "scheme": "https",
+        "host": "example.invalid",
+        "port": 443,
+        "url": "https://example.invalid/connect"
+      },
+      "provenance": {
+        "origin": "upstream",
+        "last_producer": "native:relay"
+      },
+      "payload": {
+        "kind": "delivery_complete",
+        "delivery_outcome": "delivered",
+        "final_provenance": {
+          "origin": "upstream",
+          "last_producer": "native:relay",
+          "parent_revision": 0
+        }
+      },
+      "attachments": [],
+      "source_attempt_id": "source-1"
+    }
+  }
+}

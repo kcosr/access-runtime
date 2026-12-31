@@ -1,0 +1,55 @@
+{
+  "message": "invoke",
+  "name": "invalid-observe-delivery-upstream-without-attempt",
+  "description": "An upstream final response requires its accepted response source attempt.",
+  "expected": "invalid",
+  "metadata": {
+    "type": "invoke",
+    "processing_protocol_version": 2,
+    "binding_id": "usage-delivery",
+    "operation": "traffic.observe",
+    "event_id": "ev_01",
+    "operation_id": "op_obs_15",
+    "exchange_id": "ex_01",
+    "event": "exchange.delivery_complete",
+    "stage": "ordinary_http",
+    "origin": "proxy",
+    "policy_generation": 42,
+    "rule_id": "llm-egress",
+    "identity": {
+      "state": "authenticated",
+      "principal": {
+        "authority": "workspace",
+        "id": "checked-principal",
+        "kind": "user"
+      },
+      "groups": []
+    },
+    "execution_context": "external",
+    "source": {
+      "ip": "192.0.2.10",
+      "port": 43120
+    },
+    "destination": {
+      "scheme": "https",
+      "host": "example.invalid",
+      "port": 443,
+      "url": "https://example.invalid/connect"
+    },
+    "provenance": {
+      "origin": "upstream",
+      "last_producer": "native:relay"
+    },
+    "payload": {
+      "kind": "delivery_complete",
+      "delivery_outcome": "delivered",
+      "final_provenance": {
+        "origin": "upstream",
+        "last_producer": "native:relay",
+        "parent_revision": 0
+      }
+    },
+    "attachments": []
+  },
+  "expected_error": "invalid_invocation"
+}

@@ -1,0 +1,24 @@
+{
+  "message": "hello_ack",
+  "name": "invalid-missing-limits",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "hello_ack",
+    "processing_protocol_version": 2,
+    "session_family_id": "family_cfg42_screen",
+    "physical_session_id": "sess_01",
+    "receiver_instance_id": "screen-a",
+    "accepted_bindings": [
+      "http-screen",
+      "stream-screen"
+    ],
+    "accepted_required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "whole_unit_replacement"
+    ],
+    "accepted_scope_contracts": []
+  }
+}

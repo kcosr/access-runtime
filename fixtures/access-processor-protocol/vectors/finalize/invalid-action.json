@@ -1,0 +1,17 @@
+{
+  "message": "finalize",
+  "name": "invalid-action",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "rollback",
+    "unit_id": "unit_01",
+    "final_revision": 3,
+    "final_revision_token": "0f34b9a8160c481c8a07919fe75950df",
+    "forwarding_outcome": "publication_started"
+  }
+}

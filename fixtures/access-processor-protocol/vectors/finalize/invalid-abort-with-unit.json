@@ -1,0 +1,15 @@
+{
+  "message": "finalize",
+  "name": "invalid-abort-with-unit",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_field",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "abort",
+    "reason_code": "dispatch_not_published",
+    "unit_id": "unit_01"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "message": "result",
+  "name": "invalid-missing-flow",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "missing_field",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "outcome": "effects",
+    "coverage": {
+      "status": "complete",
+      "profile": "configured_adapter"
+    },
+    "attachments": []
+  }
+}

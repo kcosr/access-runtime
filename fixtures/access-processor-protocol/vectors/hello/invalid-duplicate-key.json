@@ -1,0 +1,8 @@
+{
+  "message": "hello",
+  "name": "invalid-duplicate-key",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "duplicate_key",
+  "metadata_text": "{\"type\":\"hello\",\"type\":\"hello\",\"processing_protocol_versions\":[1]}"
+}

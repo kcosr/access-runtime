@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finalize.schema.json",
+  "title": "finalize",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "finalize"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "action": {
+          "const": "commit"
+        },
+        "unit_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "final_revision": {
+          "$ref": "common.schema.json#/$defs/safeInteger"
+        },
+        "final_revision_token": {
+          "$ref": "common.schema.json#/$defs/revisionToken"
+        },
+        "forwarding_outcome": {
+          "type": "string",
+          "enum": [
+            "publication_started",
+            "partial_transfer_failure"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "operation_id",
+        "action",
+        "unit_id",
+        "final_revision",
+        "final_revision_token",
+        "forwarding_outcome"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "finalize"
+        },
+        "processing_protocol_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "operation_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "action": {
+          "const": "abort"
+        },
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "later_processor_denied",
+            "synthesized",
+            "dispatch_not_published",
+            "invalid_result",
+            "coverage_rejected",
+            "cancelled",
+            "deadline",
+            "durable_timeout",
+            "disconnected",
+            "no_result"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "processing_protocol_version",
+        "operation_id",
+        "action",
+        "reason_code"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

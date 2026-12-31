@@ -1,0 +1,200 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "url-idna-and-trailing-dot",
+      "input": { "form": "absolute", "url": "HTTPS://b\u00fccher.example.:443/a" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://xn--bcher-kva.example/a", "scheme": "https", "authority": "xn--bcher-kva.example", "host": "xn--bcher-kva.example", "host_for_authority": "xn--bcher-kva.example", "port": 443, "path": "/a", "query": null } }
+    },
+    {
+      "id": "url-ipv4-canonical",
+      "input": { "form": "absolute", "url": "http://192.0.2.1:80/" },
+      "expected": { "outcome": "accepted", "value": { "url": "http://192.0.2.1/", "scheme": "http", "authority": "192.0.2.1", "host": "192.0.2.1", "host_for_authority": "192.0.2.1", "port": 80, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-ipv4-legacy-short-rejected",
+      "input": { "form": "absolute", "url": "http://127.1/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    },
+    {
+      "id": "url-ipv4-legacy-integer-rejected",
+      "input": { "form": "absolute", "url": "http://2130706433/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    },
+    {
+      "id": "url-ipv4-legacy-hex-rejected",
+      "input": { "form": "absolute", "url": "http://0x7f.0.0.1/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    },
+    {
+      "id": "url-ipv6-compressed",
+      "input": { "form": "absolute", "url": "https://[2001:0db8:0:0:0:0:0:1]:8443/" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://[2001:db8::1]:8443/", "scheme": "https", "authority": "[2001:db8::1]:8443", "host": "2001:db8::1", "host_for_authority": "[2001:db8::1]", "port": 8443, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-ipv6-mapped-collapses-to-ipv4",
+      "input": { "form": "absolute", "url": "http://[::ffff:192.0.2.1]/" },
+      "expected": { "outcome": "accepted", "value": { "url": "http://192.0.2.1/", "scheme": "http", "authority": "192.0.2.1", "host": "192.0.2.1", "host_for_authority": "192.0.2.1", "port": 80, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-ipv6-compatible-rejected",
+      "input": { "form": "absolute", "url": "http://[::192.0.2.1]/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    },
+    {
+      "id": "url-default-port-elided",
+      "input": { "form": "absolute", "url": "https://example.test:443/" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-leading-zero-port-canonicalized",
+      "input": { "form": "absolute", "url": "http://example.test:00080/" },
+      "expected": { "outcome": "accepted", "value": { "url": "http://example.test/", "scheme": "http", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 80, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-signed-port-rejected",
+      "input": { "form": "absolute", "url": "https://example.test:+443/" },
+      "expected": { "outcome": "rejected", "error": "port" }
+    },
+    {
+      "id": "url-explicit-nondefault-port",
+      "input": { "form": "absolute", "url": "http://example.test:8080/x" },
+      "expected": { "outcome": "accepted", "value": { "url": "http://example.test:8080/x", "scheme": "http", "authority": "example.test:8080", "host": "example.test", "host_for_authority": "example.test", "port": 8080, "path": "/x", "query": null } }
+    },
+    {
+      "id": "url-port-zero-rejected",
+      "input": { "form": "absolute", "url": "https://example.test:0/" },
+      "expected": { "outcome": "rejected", "error": "port" }
+    },
+    {
+      "id": "url-port-overflow-rejected",
+      "input": { "form": "absolute", "url": "https://example.test:65536/" },
+      "expected": { "outcome": "rejected", "error": "port" }
+    },
+    {
+      "id": "url-port-empty-rejected",
+      "input": { "form": "absolute", "url": "https://example.test:/" },
+      "expected": { "outcome": "rejected", "error": "port" }
+    },
+    {
+      "id": "url-repeated-query-preserved",
+      "input": { "form": "absolute", "url": "https://example.test/p?Key=one&key=two&Key=three" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/p?Key=one&key=two&Key=three", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/p", "query": "Key=one&key=two&Key=three" } }
+    },
+    {
+      "id": "url-synthetic-workos-shaped-nested-query-state",
+      "input": { "form": "absolute", "url": "https://api.workos.com/sso/authorize?state=%257B%2522nonce%2522%253A%2522regression-nonce%2522%257D" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://api.workos.com/sso/authorize?state=%257B%2522nonce%2522%253A%2522regression-nonce%2522%257D", "scheme": "https", "authority": "api.workos.com", "host": "api.workos.com", "host_for_authority": "api.workos.com", "port": 443, "path": "/sso/authorize", "query": "state=%257B%2522nonce%2522%253A%2522regression-nonce%2522%257D" } }
+    },
+    {
+      "id": "url-fragmented-nested-query-encoding-canonicalized",
+      "input": { "form": "absolute", "url": "https://example.test/oauth/callback?state=%25%37%42%25%32%32nonce%25%32%32%25%33%41ok%25%37%44" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/oauth/callback?state=%257B%2522nonce%2522%253Aok%257D", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/oauth/callback", "query": "state=%257B%2522nonce%2522%253Aok%257D" } }
+    },
+    {
+      "id": "url-empty-query-preserved",
+      "input": { "form": "absolute", "url": "https://example.test/p?" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/p?", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/p", "query": "" } }
+    },
+    {
+      "id": "url-userinfo-rejected",
+      "input": { "form": "absolute", "url": "https://user:secret@example.test/" },
+      "expected": { "outcome": "rejected", "error": "user_info" }
+    },
+    {
+      "id": "url-fragment-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/p#fragment" },
+      "expected": { "outcome": "rejected", "error": "fragment" }
+    },
+    {
+      "id": "url-raw-backslash-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/a\\b" },
+      "expected": { "outcome": "rejected", "error": "component_byte" }
+    },
+    {
+      "id": "url-raw-control-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/a\u0001b" },
+      "expected": { "outcome": "rejected", "error": "component_byte" }
+    },
+    {
+      "id": "url-encoded-control-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/a%01b" },
+      "expected": { "outcome": "rejected", "error": "component_byte" }
+    },
+    {
+      "id": "url-encoded-backslash-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/a%5Cb" },
+      "expected": { "outcome": "rejected", "error": "component_byte" }
+    },
+    {
+      "id": "url-encoded-separators-remain-opaque",
+      "input": { "form": "absolute", "url": "https://example.test/a%2fb%3fc%23d?q=%2f%3f%23" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/a%2Fb%3Fc%23d?q=%2F%3F%23", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/a%2Fb%3Fc%23d", "query": "q=%2F%3F%23" } }
+    },
+    {
+      "id": "url-dot-segments-resolved",
+      "input": { "form": "absolute", "url": "https://example.test/a/./b/../c" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/a/c", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/a/c", "query": null } }
+    },
+    {
+      "id": "url-encoded-dot-segments-resolved",
+      "input": { "form": "absolute", "url": "https://example.test/a/%2e%2e/c" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/c", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/c", "query": null } }
+    },
+    {
+      "id": "url-malformed-percent-short-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/%2" },
+      "expected": { "outcome": "rejected", "error": "percent_escape" }
+    },
+    {
+      "id": "url-malformed-percent-digit-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/%GG" },
+      "expected": { "outcome": "rejected", "error": "percent_escape" }
+    },
+    {
+      "id": "url-percent-encoded-percent-shape-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/%252Fadmin" },
+      "expected": { "outcome": "rejected", "error": "ambiguous_double_encoding" }
+    },
+    {
+      "id": "url-percent25-followed-by-encoded-hex-rejected",
+      "input": { "form": "absolute", "url": "https://example.test/%25%32%45" },
+      "expected": { "outcome": "rejected", "error": "ambiguous_double_encoding" }
+    },
+    {
+      "id": "url-origin-form-equivalent",
+      "input": { "form": "origin", "scheme": "HTTPS", "authority": "EXAMPLE.test.:443", "target": "/a/%2e%2e/b%2fc?x=%61" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://example.test/b%2Fc?x=a", "scheme": "https", "authority": "example.test", "host": "example.test", "host_for_authority": "example.test", "port": 443, "path": "/b%2Fc", "query": "x=a" } }
+    },
+    {
+      "id": "url-origin-form-must-start-with-slash",
+      "input": { "form": "origin", "scheme": "https", "authority": "example.test", "target": "relative" },
+      "expected": { "outcome": "rejected", "error": "parse" }
+    },
+    {
+      "id": "url-absolute-form-required-scheme",
+      "input": { "form": "absolute", "url": "//example.test/path" },
+      "expected": { "outcome": "rejected", "error": "parse" }
+    },
+    {
+      "id": "url-non-http-scheme-rejected",
+      "input": { "form": "absolute", "url": "ftp://example.test/path" },
+      "expected": { "outcome": "rejected", "error": "scheme" }
+    },
+    {
+      "id": "url-dns-label-at-limit",
+      "input": { "form": "absolute", "url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/" },
+      "expected": { "outcome": "accepted", "value": { "url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/", "scheme": "https", "authority": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example", "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example", "host_for_authority": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example", "port": 443, "path": "/", "query": null } }
+    },
+    {
+      "id": "url-dns-label-over-limit-rejected",
+      "input": { "form": "absolute", "url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    },
+    {
+      "id": "url-dns-empty-label-rejected",
+      "input": { "form": "absolute", "url": "https://a..example/" },
+      "expected": { "outcome": "rejected", "error": "host" }
+    }
+  ]
+}

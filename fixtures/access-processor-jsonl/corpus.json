@@ -1,0 +1,1286 @@
+{
+  "revision": 1,
+  "profile": "processor_jsonl_v1",
+  "limits": {
+    "max_metadata_bytes": 32768,
+    "max_inline_body_bytes": 1048576,
+    "max_replacement_bytes": 1048576,
+    "max_request_line_bytes": 6328320,
+    "max_result_line_bytes": 6328320
+  },
+  "cases": [
+    {
+      "name": "hello",
+      "kind": "hello",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "record": {
+        "type": "hello",
+        "processing_protocol_version": 2,
+        "profile": "processor_jsonl_v1",
+        "limits": {
+          "max_metadata_bytes": 32768,
+          "max_inline_body_bytes": 1048576,
+          "max_replacement_bytes": 1048576,
+          "max_request_line_bytes": 6328320,
+          "max_result_line_bytes": 6328320
+        }
+      }
+    },
+    {
+      "name": "ready",
+      "kind": "ready",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "record": {
+        "type": "ready",
+        "processing_protocol_version": 2,
+        "profile": "processor_jsonl_v1"
+      }
+    },
+    {
+      "name": "metadata-only-context",
+      "kind": "request",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "source_vector": "vectors/invoke/active-access-request-context.json",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "event": "access.request.context",
+        "stage": "ordinary_http",
+        "rule_id": "gitlab-egress",
+        "identity": {
+          "state": "authenticated",
+          "principal": {
+            "authority": "workspace",
+            "id": "user-7",
+            "kind": "user"
+          },
+          "groups": []
+        },
+        "execution_context": "external",
+        "remaining_budget_ms": 500,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://gitlab.example/group/repo",
+          "http_version": "1.1",
+          "headers": [
+            [
+              "user-agent",
+              "git/2"
+            ]
+          ],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    },
+    {
+      "name": "http-empty-entity",
+      "kind": "request",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "source_vector": "vectors/invoke/active-http-request-unit.json",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_empty",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "llm-egress",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 1000,
+        "current_revision": {
+          "unit_id": "u-empty",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://api.example/v1/messages",
+          "http_version": "2",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "payload_profile": "generic.json@1",
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny"
+          ],
+          "replacement": {
+            "target": "content",
+            "representation": "canonical_identity",
+            "max_bytes": 1048576
+          },
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "http-multiline-json-source",
+      "kind": "request",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "source_vector": "vectors/invoke/active-http-request-unit.json",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "llm-egress",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 1000,
+        "current_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://api.example/v1/messages",
+          "http_version": "2",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "content_codings": [],
+            "payload_profile": "generic.json@1",
+            "text": "{\n  \"message\": \"hello\",\n  \"spelling\": \"\\u0061\"\n}"
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue",
+            "allow_terminal",
+            "deny"
+          ],
+          "replacement": {
+            "target": "content",
+            "representation": "canonical_identity",
+            "max_bytes": 1048576
+          },
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "continue",
+      "kind": "result",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": []
+      }
+    },
+    {
+      "name": "replace-and-continue",
+      "kind": "result",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "outcome": "effects",
+        "flow": "continue",
+        "replacement": {
+          "target": "content",
+          "representation": "canonical_identity",
+          "text": "{\n  \"message\": \"redacted\"\n}"
+        },
+        "outputs": [],
+        "coverage": {
+          "status": "complete",
+          "profile": "generic.json@1"
+        },
+        "reason_code": "content_redacted"
+      }
+    },
+    {
+      "name": "application-failure",
+      "kind": "result",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "outcome": "failure",
+        "error": {
+          "code": "screening_model_unavailable",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "name": "unknown-request-field",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_bad",
+        "event": "access.request.context",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "1.1",
+          "headers": [],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        },
+        "request_id": "legacy"
+      }
+    },
+    {
+      "name": "duplicate-operation-id",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "line": "{\"type\":\"invoke\",\"processing_protocol_version\":1,\"operation_id\":\"a\",\"operation_id\":\"b\"}"
+    },
+    {
+      "name": "unpaired-surrogate",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "line": "{\"type\":\"result\",\"processing_protocol_version\":1,\"operation_id\":\"op\",\"outcome\":\"effects\",\"flow\":\"continue\",\"outputs\":[],\"reason_code\":\"\\ud800\"}"
+    },
+    {
+      "name": "missing-required-grant-fields",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_bad_grant",
+        "event": "access.request.context",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "1.1",
+          "headers": [],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    },
+    {
+      "name": "typed-output-forbidden",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": [
+          {
+            "slot": "credential",
+            "attachment": "secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "result-output-slot-invalid-identifier",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": [
+          {
+            "slot": "bad slot",
+            "attachment": "secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "result-output-attachment-invalid-identifier",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": [
+          {
+            "slot": "credential",
+            "attachment": "bad attachment"
+          }
+        ]
+      }
+    },
+    {
+      "name": "result-outputs-over-list-limit",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "line": {
+        "prefix": "{\"type\":\"result\",\"processing_protocol_version\":1,\"operation_id\":\"op_context\",\"outcome\":\"effects\",\"flow\":\"continue\",\"outputs\":[",
+        "repeat": "{\"slot\":\"credential\",\"attachment\":\"secret\"},",
+        "count": 256,
+        "suffix": "{\"slot\":\"credential\",\"attachment\":\"secret\"}]}"
+      }
+    },
+    {
+      "name": "hello-wrong-profile",
+      "kind": "hello",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "hello",
+        "processing_protocol_version": 2,
+        "profile": "other",
+        "limits": {
+          "max_metadata_bytes": 32768,
+          "max_inline_body_bytes": 1048576,
+          "max_replacement_bytes": 1048576,
+          "max_request_line_bytes": 6328320,
+          "max_result_line_bytes": 6328320
+        }
+      }
+    },
+    {
+      "name": "hello-wrong-version",
+      "kind": "hello",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "hello",
+        "processing_protocol_version": 1,
+        "profile": "processor_jsonl_v1",
+        "limits": {
+          "max_metadata_bytes": 32768,
+          "max_inline_body_bytes": 1048576,
+          "max_replacement_bytes": 1048576,
+          "max_request_line_bytes": 6328320,
+          "max_result_line_bytes": 6328320
+        }
+      }
+    },
+    {
+      "name": "hello-inconsistent-line-ceiling",
+      "kind": "hello",
+      "expected": "codec_invalid",
+      "schema_expected": "valid",
+      "record": {
+        "type": "hello",
+        "processing_protocol_version": 2,
+        "profile": "processor_jsonl_v1",
+        "limits": {
+          "max_metadata_bytes": 32768,
+          "max_inline_body_bytes": 1048576,
+          "max_replacement_bytes": 1048576,
+          "max_request_line_bytes": 6328319,
+          "max_result_line_bytes": 6328320
+        }
+      }
+    },
+    {
+      "name": "hello-body-limit-over-u32",
+      "kind": "hello",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "hello",
+        "processing_protocol_version": 2,
+        "profile": "processor_jsonl_v1",
+        "limits": {
+          "max_metadata_bytes": 1,
+          "max_inline_body_bytes": 4294967296,
+          "max_replacement_bytes": 1,
+          "max_request_line_bytes": 25769807873,
+          "max_result_line_bytes": 4103
+        }
+      }
+    },
+    {
+      "name": "ready-wrong-profile",
+      "kind": "ready",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "ready",
+        "processing_protocol_version": 2,
+        "profile": "other"
+      }
+    },
+    {
+      "name": "request-null-current-revision",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_null_revision",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "current_revision": null,
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://example.invalid/",
+          "http_version": "2",
+          "headers": [],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "request-null-upgrade",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_null_upgrade",
+        "event": "access.request.context",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "1.1",
+          "headers": [],
+          "upgrade": null,
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    },
+    {
+      "name": "request-null-content-codings",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_null_codings",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "current_revision": {
+          "unit_id": "unit",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://example.invalid/",
+          "http_version": "2",
+          "headers": [],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "content_codings": null,
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "request-null-payload-profile",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_null_profile",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "current_revision": {
+          "unit_id": "unit",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://example.invalid/",
+          "http_version": "2",
+          "headers": [],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "payload_profile": null,
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "request-null-replacement-grant",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_null_grant",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "current_revision": {
+          "unit_id": "unit",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://example.invalid/",
+          "http_version": "2",
+          "headers": [],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "replacement": null,
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "request-invalid-stage-and-http-version",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_bad_stage",
+        "event": "access.request.context",
+        "stage": "established_stream",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "9",
+          "headers": [],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    },
+    {
+      "name": "request-invalid-header",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_bad_header",
+        "event": "access.request.context",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "1.1",
+          "headers": [
+            [
+              "Content-Type",
+              "text/plain"
+            ]
+          ],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    },
+    {
+      "name": "request-body-over-limit",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "valid",
+      "limits": {
+        "max_metadata_bytes": 32768,
+        "max_inline_body_bytes": 4,
+        "max_replacement_bytes": 4,
+        "max_request_line_bytes": 36888,
+        "max_result_line_bytes": 36888
+      },
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_body_limit",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "current_revision": {
+          "unit_id": "unit",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://example.invalid/",
+          "http_version": "2",
+          "headers": [],
+          "trailers": [],
+          "content": {
+            "media_type": "text/plain",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "text": "12345"
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "request-metadata-over-limit",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "limits": {
+        "max_metadata_bytes": 1,
+        "max_inline_body_bytes": 1000,
+        "max_replacement_bytes": 4,
+        "max_request_line_bytes": 10097,
+        "max_result_line_bytes": 4121
+      },
+      "line": {
+        "prefix": "{\"type\":\"invoke\",\"processing_protocol_version\":1,\"operation_id\":\"op_metadata_limit\",\"event\":\"http.request.unit\",\"stage\":\"ordinary_http\",\"rule_id\":\"rule\",\"identity\":{\"state\":\"anonymous\"},\"execution_context\":null,\"remaining_budget_ms\":100,\"current_revision\":{\"unit_id\":\"unit\",\"number\":0,\"revision_token\":\"00000000000000000000000000000000\"},\"payload\":{\"kind\":\"http_request\",\"method\":\"POST\",\"url\":\"https://example.invalid/",
+        "repeat": "x",
+        "count": 5000,
+        "suffix": "\",\"http_version\":\"2\",\"headers\":[],\"trailers\":[],\"content\":{\"media_type\":\"text/plain\",\"representation\":\"canonical_identity\",\"completeness\":\"complete\",\"text\":\"\"}},\"allowed\":{\"flows\":[\"continue\"],\"outputs\":[],\"finalization\":\"none\",\"coverage\":\"required\"}}"
+      }
+    },
+    {
+      "name": "result-null-optionals",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "basis_revision": null,
+        "flow": "continue",
+        "replacement": null,
+        "outputs": [],
+        "coverage": null,
+        "reason_code": null
+      }
+    },
+    {
+      "name": "result-ungranted-synthesize",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "synthesize",
+        "outputs": []
+      }
+    },
+    {
+      "name": "result-deny",
+      "kind": "result",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "deny",
+        "outputs": []
+      }
+    },
+    {
+      "name": "result-allow-terminal",
+      "kind": "result",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "flow": "allow_terminal",
+        "outputs": [],
+        "coverage": {
+          "status": "complete",
+          "profile": "generic.json@1"
+        }
+      }
+    },
+    {
+      "name": "result-deny-with-replacement",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "flow": "deny",
+        "replacement": {
+          "target": "content",
+          "representation": "canonical_identity",
+          "text": "redacted"
+        },
+        "outputs": [],
+        "coverage": {
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "name": "result-replacement-representation-mismatch",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "flow": "continue",
+        "replacement": {
+          "target": "content",
+          "representation": "logical_message",
+          "text": "redacted"
+        },
+        "outputs": [],
+        "coverage": {
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "name": "result-replacement-over-limit",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "http-small-replacement-grant",
+      "limits": {
+        "max_metadata_bytes": 32768,
+        "max_inline_body_bytes": 1048576,
+        "max_replacement_bytes": 4,
+        "max_request_line_bytes": 6328320,
+        "max_result_line_bytes": 36888
+      },
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "flow": "continue",
+        "replacement": {
+          "target": "content",
+          "representation": "canonical_identity",
+          "text": "12345"
+        },
+        "outputs": [],
+        "coverage": {
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "name": "http-small-replacement-grant",
+      "kind": "request",
+      "expected": "valid",
+      "schema_expected": "valid",
+      "limits": {
+        "max_metadata_bytes": 32768,
+        "max_inline_body_bytes": 1048576,
+        "max_replacement_bytes": 4,
+        "max_request_line_bytes": 6328320,
+        "max_result_line_bytes": 36888
+      },
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "event": "http.request.unit",
+        "stage": "ordinary_http",
+        "rule_id": "llm-egress",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 1000,
+        "current_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "payload": {
+          "kind": "http_request",
+          "method": "POST",
+          "url": "https://api.example/v1/messages",
+          "http_version": "2",
+          "headers": [
+            [
+              "content-type",
+              "application/json"
+            ]
+          ],
+          "trailers": [],
+          "content": {
+            "media_type": "application/json",
+            "representation": "canonical_identity",
+            "completeness": "complete",
+            "payload_profile": "generic.json@1",
+            "text": ""
+          }
+        },
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny"
+          ],
+          "replacement": {
+            "target": "content",
+            "representation": "canonical_identity",
+            "max_bytes": 4
+          },
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "required"
+        }
+      }
+    },
+    {
+      "name": "result-missing-required-coverage",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "http-multiline-json-source",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_json",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "u-json",
+          "number": 0,
+          "revision_token": "11111111111111111111111111111111"
+        },
+        "flow": "continue",
+        "outputs": []
+      }
+    },
+    {
+      "name": "result-coverage-on-metadata",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": [],
+        "coverage": {
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "name": "result-basis-on-metadata",
+      "kind": "result",
+      "expected": "application_invalid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "basis_revision": {
+          "unit_id": "unit",
+          "number": 0,
+          "revision_token": "00000000000000000000000000000000"
+        },
+        "flow": "continue",
+        "outputs": []
+      }
+    },
+    {
+      "name": "result-wrong-operation",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "valid",
+      "pending": "metadata-only-context",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "other",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": []
+      }
+    },
+    {
+      "name": "result-unknown-field",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "result",
+        "processing_protocol_version": 2,
+        "operation_id": "op_context",
+        "outcome": "effects",
+        "flow": "continue",
+        "outputs": [],
+        "message": "not allowed"
+      }
+    },
+    {
+      "name": "framing-one-lf-record",
+      "kind": "framing",
+      "expected": "valid",
+      "maximum": 16,
+      "wire": "{}\n"
+    },
+    {
+      "name": "framing-blank-line",
+      "kind": "framing",
+      "expected": "codec_invalid",
+      "maximum": 16,
+      "wire": "\n"
+    },
+    {
+      "name": "framing-crlf",
+      "kind": "framing",
+      "expected": "codec_invalid",
+      "maximum": 16,
+      "wire": "{}\r\n"
+    },
+    {
+      "name": "framing-unterminated",
+      "kind": "framing",
+      "expected": "codec_invalid",
+      "maximum": 16,
+      "wire": "{}"
+    },
+    {
+      "name": "framing-over-limit",
+      "kind": "framing",
+      "expected": "codec_invalid",
+      "maximum": 16,
+      "wire": {
+        "prefix": "{\"x\":\"",
+        "repeat": "x",
+        "count": 17,
+        "suffix": "\"}\n"
+      }
+    },
+    {
+      "name": "non-object-root",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "line": "[]"
+    },
+    {
+      "name": "trailing-non-whitespace",
+      "kind": "result",
+      "expected": "codec_invalid",
+      "line": "{} trailing"
+    },
+    {
+      "name": "stream-event-forbidden",
+      "kind": "request",
+      "expected": "codec_invalid",
+      "schema_expected": "invalid",
+      "record": {
+        "type": "invoke",
+        "processing_protocol_version": 2,
+        "operation_id": "op_stream",
+        "event": "stream.message.client",
+        "stage": "established_stream",
+        "rule_id": "rule",
+        "identity": {
+          "state": "anonymous"
+        },
+        "execution_context": null,
+        "remaining_budget_ms": 100,
+        "payload": {
+          "kind": "access_context",
+          "method": "GET",
+          "url": "https://example.invalid/",
+          "http_version": "1.1",
+          "headers": [],
+          "body_availability": "omitted"
+        },
+        "allowed": {
+          "flows": [
+            "continue"
+          ],
+          "outputs": [],
+          "finalization": "none",
+          "coverage": "forbidden",
+          "metadata_only_unit": true
+        }
+      }
+    }
+  ]
+}

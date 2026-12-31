@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finalize_ack.schema.json",
+  "title": "finalize_ack",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "finalize_ack"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "operation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "commit",
+        "abort"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "committed",
+        "aborted",
+        "already_committed",
+        "already_aborted",
+        "not_prepared",
+        "expired",
+        "unknown_operation",
+        "conflict"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "operation_id",
+    "action",
+    "state"
+  ],
+  "additionalProperties": false
+}

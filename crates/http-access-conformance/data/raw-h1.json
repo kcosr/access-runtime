@@ -1,0 +1,71 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "h1-basic-origin-form",
+      "ingress_mode": "transparent_http",
+      "wire_hex": "474554202F20485454502F312E310D0A486F73743A206578616D706C652E746573740D0A0D0A",
+      "expected": { "outcome": "accepted", "value": { "method_hex": "474554", "target_hex": "2F", "fields": [{ "name_hex": "686F7374", "value_hex": "6578616D706C652E74657374" }], "body_hex": "", "trailers": [] } }
+    },
+    {
+      "id": "h1-duplicate-host-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "474554202F20485454502F312E310D0A486F73743A20612E746573740D0A486F73743A20612E746573740D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "duplicate_host" }
+    },
+    {
+      "id": "h1-absolute-host-conflict-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "47455420687474703A2F2F612E746573742F7820485454502F312E310D0A486F73743A20622E746573740D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "authority_mismatch" }
+    },
+    {
+      "id": "h1-content-length-plus-transfer-encoding-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A20612E746573740D0A436F6E74656E742D4C656E6774683A20340D0A5472616E736665722D456E636F64696E673A206368756E6B65640D0A0D0A300D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "ambiguous_body_framing" }
+    },
+    {
+      "id": "h1-conflicting-content-length-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A20612E746573740D0A436F6E74656E742D4C656E6774683A20340D0A436F6E74656E742D4C656E6774683A20350D0A0D0A68656C6C6F",
+      "expected": { "outcome": "rejected", "error": "conflicting_content_length" }
+    },
+    {
+      "id": "h1-duplicate-content-length-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A206578616D706C652E746573740D0A436F6E74656E742D4C656E6774683A20310D0A436F6E74656E742D4C656E6774683A20310D0A0D0A78",
+      "expected": { "outcome": "rejected", "error": "duplicate_content_length" }
+    },
+    {
+      "id": "h1-chunked-trailer-order",
+      "ingress_mode": "transparent_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A20612E746573740D0A5472616E736665722D456E636F64696E673A206368756E6B65640D0A547261696C65723A20582D53756D0D0A0D0A340D0A746573740D0A300D0A582D53756D3A206F6B0D0A0D0A",
+      "expected": { "outcome": "accepted", "value": { "method_hex": "504F5354", "target_hex": "2F", "fields": [{ "name_hex": "686F7374", "value_hex": "612E74657374" }, { "name_hex": "7472616E736665722D656E636F64696E67", "value_hex": "6368756E6B6564" }, { "name_hex": "747261696C6572", "value_hex": "582D53756D" }], "body_hex": "74657374", "trailers": [{ "name_hex": "782D73756D", "value_hex": "6F6B" }] } }
+    },
+    {
+      "id": "h1-obs-fold-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "474554202F20485454502F312E310D0A486F73743A20612E746573740D0A20582D666F6C643A206261640D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "obsolete_line_folding" }
+    },
+    {
+      "id": "h1-unsupported-transfer-coding-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A206578616D706C652E746573740D0A5472616E736665722D456E636F64696E673A20677A69700D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "unsupported_transfer_coding" }
+    },
+    {
+      "id": "h1-multi-token-transfer-coding-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E310D0A486F73743A206578616D706C652E746573740D0A5472616E736665722D456E636F64696E673A206368756E6B65642C206368756E6B65640D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "unsupported_transfer_coding" }
+    },
+    {
+      "id": "h1-http10-transfer-coding-rejected",
+      "ingress_mode": "explicit_http",
+      "wire_hex": "504F5354202F20485454502F312E300D0A486F73743A206578616D706C652E746573740D0A5472616E736665722D456E636F64696E673A206368756E6B65640D0A0D0A",
+      "expected": { "outcome": "rejected", "error": "unsupported_transfer_coding" }
+    }
+  ]
+}

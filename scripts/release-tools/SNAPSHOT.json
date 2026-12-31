@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "README.md": "b0a8c1feb8119ef6bd4a7ea296fa1e53530161488dec3b9f80d439af507c84e7",
+    "changelog.py": "a7782e36f13e72687d20480208d47e365d97e384479b132b56ff182d4567a3d6",
+    "check_review.py": "f1430a3bee20cefcdc4ba0df9bbce6eb8329c6c8a4470d238e47b18d24c5d431",
+    "graph.json": "6f976c60106f9621e6225143d1298f09f968144359edfb7b71544c5ddb511e00",
+    "notices.py": "5902fefec058744957824ad788c0ba76243a30e41470a16ec21ac837855b049d",
+    "notices/bytecode-alliance.txt": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "notices/supplements.json": "75c339d4105f416caf6ad5286e3d990e5097a14430b30c4e23301c00dbb53781",
+    "policy.py": "8f98270841140cc371678ee015c68105922907ae0ac8085a22cbead9f1eb7b7b",
+    "prepare.py": "36cf7155b9d8e884d38905680d2674d46ba01c10e6b854327e6ef99e0007a57c",
+    "verify.py": "958a34effa68d315ffd75d21c431b58e975de328d5f7cd8a4b50e32bbd37025e",
+    "versions.py": "437381f062e053e75c102bb8b3d55a45cd6ef89ce697b671f2a4fc388a00b022"
+  },
+  "source_tree": "7240527c4fbc2a5c662f50198668fe2d9af2de3b"
+}

@@ -1,0 +1,21 @@
+{
+  "message": "result",
+  "name": "invalid-processed-with-basis-revision",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_field",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_obs_06",
+    "outcome": "processed",
+    "reason_code": null,
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "attachments": []
+  }
+}

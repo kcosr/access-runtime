@@ -1,0 +1,15 @@
+{
+  "message": "finalize_ack",
+  "name": "invalid-unknown-field",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_field",
+  "metadata": {
+    "type": "finalize_ack",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "commit",
+    "state": "committed",
+    "lease": "x"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://access-runtime.invalid/processor-jsonl-v1/result.schema.json",
+  "$defs": {
+    "identifier": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[!-~]+$"},
+    "code": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z][a-z0-9_]*$"},
+    "revision": {
+      "type": "object", "additionalProperties": false, "required": ["unit_id", "number", "revision_token"],
+      "properties": {"unit_id": {"$ref": "#/$defs/identifier"}, "number": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "revision_token": {"type": "string", "pattern": "^[0-9a-f]{32}$"}}
+    },
+    "replacement": {
+      "type": "object", "additionalProperties": false, "required": ["target", "representation", "text"],
+      "properties": {"target": {"const": "content"}, "representation": {"enum": ["canonical_identity", "preserved_content_coded", "logical_message"]}, "text": {"type": "string"}}
+    },
+    "output": {
+      "type": "object", "additionalProperties": false, "required": ["slot", "attachment"],
+      "properties": {"slot": {"$ref": "#/$defs/identifier"}, "attachment": {"$ref": "#/$defs/identifier"}}
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {"status": {"enum": ["complete", "partial", "opaque", "malformed", "unsupported"]}, "profile": {"$ref": "#/$defs/identifier"}}
+    },
+    "error": {
+      "type": "object", "additionalProperties": false, "required": ["code", "retryable"],
+      "properties": {"code": {"$ref": "#/$defs/code"}, "retryable": {"type": "boolean"}}
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "processing_protocol_version", "operation_id", "outcome", "flow", "outputs"],
+      "properties": {
+        "type": {"const": "result"}, "processing_protocol_version": {"const": 2}, "operation_id": {"$ref": "#/$defs/identifier"}, "outcome": {"const": "effects"},
+        "basis_revision": {"$ref": "#/$defs/revision"}, "flow": {"enum": ["continue", "allow_terminal", "deny", "synthesize"]}, "replacement": {"$ref": "#/$defs/replacement"},
+        "outputs": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/output"}}, "coverage": {"$ref": "#/$defs/coverage"}, "reason_code": {"$ref": "#/$defs/code"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "processing_protocol_version", "operation_id", "outcome", "error"],
+      "properties": {
+        "type": {"const": "result"}, "processing_protocol_version": {"const": 2}, "operation_id": {"$ref": "#/$defs/identifier"}, "outcome": {"const": "failure"},
+        "basis_revision": {"$ref": "#/$defs/revision"}, "error": {"$ref": "#/$defs/error"}
+      }
+    }
+  ]
+}

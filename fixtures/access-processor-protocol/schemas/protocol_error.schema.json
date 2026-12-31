@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "protocol_error.schema.json",
+  "title": "protocol_error",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "protocol_error"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "invalid_metadata",
+        "unsupported_version",
+        "invalid_attachment",
+        "frame_too_large",
+        "invalid_correlation",
+        "unknown_binding",
+        "capability_elevation",
+        "result_mismatch",
+        "stale_revision",
+        "invalid_result",
+        "invalid_finalization",
+        "invalid_handshake",
+        "other"
+      ]
+    },
+    "fatal": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "code",
+    "fatal"
+  ],
+  "additionalProperties": false
+}

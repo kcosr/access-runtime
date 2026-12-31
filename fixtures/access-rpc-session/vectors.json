@@ -1,0 +1,267 @@
+{
+  "fixture_protocol": "ARPS",
+  "framing_version": 2,
+  "header_len": 24,
+  "limits": {
+    "metadata_bytes": 64,
+    "attachment_bytes": 128,
+    "frame_body_bytes": 160,
+    "control_metadata_bytes": 32
+  },
+  "vectors": [
+    {
+      "name": "hello",
+      "hex": "4152505302010100000000000000000000000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "hello",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "hello_ack",
+      "hex": "4152505302020200000000000000000000000002000000007b7d",
+      "expected_lane": "observe",
+      "expected_kind": "hello_ack",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "invoke",
+      "hex": "4152505302030100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_kind": "invoke",
+      "expected_correlation_hex": "0102030405060708",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": "616263"
+    },
+    {
+      "name": "result",
+      "hex": "4152505302040100010203040506070800000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "result",
+      "expected_correlation_hex": "0102030405060708",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "cancel",
+      "hex": "4152505302050100010203040506070800000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "cancel",
+      "expected_correlation_hex": "0102030405060708",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "shutdown",
+      "hex": "4152505302060100000000000000000000000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "shutdown",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "ping",
+      "hex": "415250530207020000000000000000000000000000000000",
+      "expected_lane": "observe",
+      "expected_kind": "ping",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "pong",
+      "hex": "415250530208020000000000000000000000000000000000",
+      "expected_lane": "observe",
+      "expected_kind": "pong",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "finalize",
+      "hex": "4152505302090100ffffffffffffffff00000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "finalize",
+      "expected_correlation_hex": "ffffffffffffffff",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "finalize_ack",
+      "hex": "41525053020a0100ffffffffffffffff00000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "finalize_ack",
+      "expected_correlation_hex": "ffffffffffffffff",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "shutdown_ack",
+      "hex": "41525053020b0100000000000000000000000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_kind": "shutdown_ack",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    },
+    {
+      "name": "protocol_error",
+      "hex": "41525053020c0200000000000000000000000002000000007b7d",
+      "expected_lane": "observe",
+      "expected_kind": "protocol_error",
+      "expected_correlation_hex": "0000000000000000",
+      "expected_metadata_hex": "7b7d",
+      "expected_attachments_hex": ""
+    }
+  ],
+  "invalid_vectors": [
+    {
+      "name": "wrong-magic",
+      "hex": "5446524d02030100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "wrong_magic"
+    },
+    {
+      "name": "v1-version-rejected",
+      "hex": "4152505301030100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "wrong_version"
+    },
+    {
+      "name": "future-version-rejected",
+      "hex": "4152505303030100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "wrong_version"
+    },
+    {
+      "name": "unknown-kind-zero",
+      "hex": "4152505302000100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "unknown_frame_kind"
+    },
+    {
+      "name": "unknown-kind-thirteen",
+      "hex": "41525053020d0100010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "unknown_frame_kind"
+    },
+    {
+      "name": "unknown-lane",
+      "hex": "4152505302030300010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "unknown_lane"
+    },
+    {
+      "name": "reserved-flags",
+      "hex": "4152505302030101010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "unsupported_flags"
+    },
+    {
+      "name": "invoke-zero-correlation",
+      "hex": "4152505302030100000000000000000000000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_correlation"
+    },
+    {
+      "name": "hello-nonzero-correlation",
+      "hex": "4152505302010100000000000000000100000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_correlation"
+    },
+    {
+      "name": "cancel-empty-body-v1-shape",
+      "hex": "415250530205010001020304050607080000000000000000",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_body_shape"
+    },
+    {
+      "name": "shutdown-empty-body-v1-shape",
+      "hex": "415250530206010000000000000000000000000000000000",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_body_shape"
+    },
+    {
+      "name": "ping-with-metadata",
+      "hex": "4152505302070100000000000000000000000002000000007b7d",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_body_shape"
+    },
+    {
+      "name": "finalize-with-attachment",
+      "hex": "4152505302090100010203040506070800000002000000017b7d61",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_body_shape"
+    },
+    {
+      "name": "hello-with-attachment",
+      "hex": "4152505302010100000000000000000000000002000000017b7d61",
+      "expected_lane": "authorize",
+      "expected_error": "invalid_body_shape"
+    },
+    {
+      "name": "control-metadata-over-limit",
+      "hex": "4152505302090100010203040506070800000021000000007b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b",
+      "expected_lane": "authorize",
+      "expected_error": "control_frame_too_large"
+    },
+    {
+      "name": "invoke-metadata-over-limit",
+      "hex": "4152505302030100010203040506070800000041000000007b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b",
+      "expected_lane": "authorize",
+      "expected_error": "metadata_too_large"
+    },
+    {
+      "name": "attachments-over-limit",
+      "hex": "4152505302030100010203040506070800000002000000817b7d616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "expected_lane": "authorize",
+      "expected_error": "attachments_too_large"
+    },
+    {
+      "name": "aggregate-over-limit",
+      "hex": "4152505302030100010203040506070800000040000000807b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "expected_lane": "authorize",
+      "expected_error": "frame_too_large"
+    },
+    {
+      "name": "length-overflow",
+      "hex": "41525053020301000102030405060708ffffffff00000001",
+      "expected_lane": "authorize",
+      "expected_error": "length_overflow",
+      "limits": {
+        "metadata_bytes": 4294967295,
+        "attachment_bytes": 4294967295,
+        "frame_body_bytes": 4294967295,
+        "control_metadata_bytes": 4294967295
+      }
+    },
+    {
+      "name": "truncated-header",
+      "hex": "41525053020301000102",
+      "expected_lane": "authorize",
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "truncated-body",
+      "hex": "4152505302030100010203040506070800000002000000037b7d6162",
+      "expected_lane": "authorize",
+      "expected_error": "early_eof"
+    },
+    {
+      "name": "trailing-bytes",
+      "hex": "4152505302030100010203040506070800000002000000037b7d6162636a756e6b",
+      "expected_lane": "authorize",
+      "expected_error": "trailing_bytes"
+    },
+    {
+      "name": "wrong-lane",
+      "hex": "4152505302030200010203040506070800000002000000037b7d616263",
+      "expected_lane": "authorize",
+      "expected_error": "wrong_lane"
+    }
+  ]
+}

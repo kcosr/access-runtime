@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hello_ack.schema.json",
+  "title": "hello_ack",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello_ack"
+    },
+    "processing_protocol_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "session_family_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "physical_session_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "receiver_instance_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "accepted_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "limits": {
+      "$ref": "common.schema.json#/$defs/sessionLimits"
+    },
+    "accepted_required_features": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/feature"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "accepted_scope_contracts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/acceptedScopeContract"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_version",
+    "session_family_id",
+    "physical_session_id",
+    "receiver_instance_id",
+    "accepted_bindings",
+    "limits",
+    "accepted_required_features",
+    "accepted_scope_contracts"
+  ],
+  "additionalProperties": false
+}

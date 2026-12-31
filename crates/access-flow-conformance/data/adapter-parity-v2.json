@@ -1,0 +1,49 @@
+{
+  "fixture_contract": "AW Access Flow adapter parity",
+  "fixture_version": 2,
+  "awaf_vectors": {
+    "fixture": "vectors.json",
+    "wire_protocol": "AW Access Flow",
+    "wire_versions": [1, 2],
+    "required_valid_vectors": [
+      "absent",
+      "anonymous",
+      "bearer",
+      "unicast-before-multicast",
+      "reserved-after-multicast",
+      "high-unicast-before-broadcast",
+      "v2-absent-context",
+      "v2-internal-context"
+    ]
+  },
+  "relay_plan": {
+    "copy_buffer_bytes_per_direction": 16384,
+    "drain_timeout": "10s",
+    "max_connections": 1024,
+    "execution_context": null,
+    "presentation": {
+      "kind": "disabled"
+    },
+    "routes": [
+      {
+        "allowed_destination_ports": [80],
+        "listen": "127.0.0.1:3128",
+        "name": "http",
+        "transport": {
+          "kind": "unix",
+          "path": "/run/access-flow/conformance-http.sock"
+        }
+      },
+      {
+        "allowed_destination_ports": [443],
+        "listen": "127.0.0.1:3129",
+        "name": "https",
+        "transport": {
+          "kind": "unix",
+          "path": "/run/access-flow/conformance-https.sock"
+        }
+      }
+    ],
+    "setup_timeout": "2s"
+  }
+}

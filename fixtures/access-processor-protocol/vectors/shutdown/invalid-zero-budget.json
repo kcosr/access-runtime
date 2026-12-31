@@ -1,0 +1,14 @@
+{
+  "message": "shutdown",
+  "name": "invalid-zero-budget",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "invalid_value",
+  "metadata": {
+    "type": "shutdown",
+    "processing_protocol_version": 2,
+    "mode": "drain",
+    "remaining_budget_ms": 0,
+    "reason": "reload"
+  }
+}

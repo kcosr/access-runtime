@@ -1,0 +1,181 @@
+Access Runtime Third-Party Notices
+==================================
+
+This source repository vendors the patched Hyper 1.10.1 source under
+`third_party/hyper`, with its upstream MIT license retained in
+`third_party/hyper/LICENSE` and its seven retained behavior groups documented in
+`third_party/hyper/ACCESS_RUNTIME_PATCH.md`. The reviewed h2 0.4.16 source is
+vendored at `third_party/h2`, retains its MIT license, and documents its single
+marked DATA/terminal transport behavior in `third_party/h2/ACCESS_RUNTIME_PATCH.md`.
+Its crates.io archive VCS metadata and lockfile are retained verbatim.
+Cargo.lock identifies dependency versions. The workspace, including
+tests and the ownership checker, directly uses the following packages.
+
+- allocator-api2 0.2.21, MIT OR Apache-2.0
+- base64 0.22.1, MIT OR Apache-2.0
+- bytes 1.12.1, MIT
+- crc32fast 1.5.0, MIT OR Apache-2.0
+- flate2 1.1.9, MIT OR Apache-2.0
+- h2 0.4.16, MIT
+- hmac 0.13.0, MIT OR Apache-2.0
+- http 1.4.2, MIT OR Apache-2.0
+- http-body 1.0.1, MIT
+- http-body-util 0.1.3, MIT
+- httparse 1.10.1, MIT OR Apache-2.0
+- hyper 1.10.1, MIT
+- hyper-util 0.1.20, MIT
+- idna 1.1.0, MIT OR Apache-2.0
+- if-addrs 0.15.0, MIT OR BSD-3-Clause
+- lru 0.18.2, MIT
+- memchr 2.8.3, Unlicense OR MIT
+- p256 0.14.0, Apache-2.0 OR MIT
+- pem-rfc7468 1.0.0, Apache-2.0 OR MIT
+- proc-macro2 1.0.106, MIT OR Apache-2.0
+- quote 1.0.46, MIT OR Apache-2.0
+- rand 0.10.3, MIT OR Apache-2.0
+- regex 1.13.0, MIT OR Apache-2.0
+- regex-automata 0.4.13, MIT OR Apache-2.0
+- rustix 1.1.6, Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+- rustls 0.23.46, Apache-2.0 OR ISC OR MIT
+- rustls-native-certs 0.8.3, Apache-2.0 OR ISC OR MIT
+- rustls-pki-types 1.15.0, MIT OR Apache-2.0
+- rustls-webpki 0.103.16, ISC
+- serde 1.0.228, MIT OR Apache-2.0
+- serde_json 1.0.157, MIT OR Apache-2.0
+- sha2 0.11.1, MIT OR Apache-2.0
+- subtle 2.6.1, BSD-3-Clause
+- syn 2.0.119, MIT OR Apache-2.0
+- tempfile 3.23.0, MIT OR Apache-2.0
+- thiserror 1.0.69, MIT OR Apache-2.0
+- tokio 1.54.1, MIT
+- tokio-rustls 0.26.4, MIT OR Apache-2.0
+- windows-sys 0.61.2, MIT OR Apache-2.0
+- x509-cert 0.3.0, Apache-2.0 OR MIT
+- zeroize 1.9.0, Apache-2.0 OR MIT
+- zstd 0.13.4, BSD-3-Clause
+
+The zstd wrappers depend on zstd-safe 7.4.0 and zstd-sys 2.1.2+zstd.1.5.7
+under BSD-3-Clause. The bundled Zstandard 1.5.7 C library is dual licensed
+under BSD-3-Clause and GPL-2.0. This project uses the BSD-3-Clause option.
+
+The cargo deny check covers the resolved license graph. Generate
+DEPENDENCY_LICENSES.txt from verified Cargo archives with the notices
+script. Binary distributors must include notices for their own resolved
+packages.
+
+URL normalization and matching code moved from acl-proxy is MIT-licensed and is
+tracked with its exact source commit and material changes in PROVENANCE.md.
+Forwarding destination resolution, local-address validation, and connection
+pinning code moved from acl-proxy is MIT-licensed and tracked in PROVENANCE.md.
+Bounded redaction code moved from acl-proxy is also MIT-licensed and tracked in
+PROVENANCE.md; its `regex-automata` semantics are pinned to the reviewed source
+version.
+The P10 private forwarding executor and P11 listener use Tokio, the single
+repository-owned Hyper package, Rustls, and Tokio-Rustls; their public contracts
+remain transport-neutral and expose none of their concrete HTTP, I/O, or TLS
+types.
+The P10 ownership checker uses Syn and proc-macro2 to inspect Rust syntax while
+excluding only items that are disabled in production builds.
+The P11 interception identity implementation uses LRU for bounded leaf caching,
+Rand for binding nonces, P256 for runtime leaf and standalone CA keys, X.509
+Cert for strict certificate parsing and construction, Rustls PKI Types for certificate
+encodings, Rustls WebPKI for signature verification, and Rustix safe syscall
+wrappers for descriptor-relative Unix storage. Its public contracts expose none
+of these implementation types.
+The P11 private inbound TLS implementation reuses the same exact Rustls,
+Tokio-Rustls, and Rustls WebPKI dependency family as outbound TLS; no TLS engine
+types cross the public transport-neutral boundary.
+Shared TLS client trust uses Rustls Native Certs for platform root discovery,
+PEM RFC 7468 for bounded custom-anchor parsing, and Rustix for stable Unix
+source acquisition. Its private Windows source adapter uses Windows Sys.
+Rustls Native Certs selects its locked OpenSSL Probe, Security Framework, or
+Schannel platform adapter transitively. The trust crate's test suite uses
+Tempfile. Its public semantic contract exposes no roots or verifier
+implementation; only the exact reviewed Rustls client-builder typestate
+transition crosses the activation boundary.
+The HTTP unit path's bounded entity decoders use Flate2 with its pure-Rust
+Miniz Oxide backend for gzip and zlib-wrapped deflate. Finite Zstandard decoding
+uses the safe zstd/zstd-safe wrappers and zstd-sys bundled Zstandard C library;
+no codec type crosses the public boundary. Zstandard's BSD license is retained
+in the dependency archive `zstd-sys/zstd/LICENSE` and must accompany redistributed
+products under that license option. The zstd, zstd-safe, and zstd-sys wrapper
+crates are BSD-3-Clause licensed from zstd 0.13.4, zstd-safe 7.4.0, and
+zstd-sys 2.1.2; their license text below must also accompany redistributed
+products. The processor protocol crates use
+Serde and Serde JSON for strict metadata codecs, Tokio byte-stream traits for
+caller-owned sessions, and Zeroize for sensitive attachments. The deterministic
+processor exercisers use Rustix for the Unix socket-directory owner check and
+Tokio's process support only in their integration tests.
+
+The asserted-subject HTTP identity extension is original repository source
+under the project's MIT license. Its fresh security generation and canonical
+request binding reuse the existing Rand and SHA2 dependencies listed above.
+The HTTP conformance fixture's added dependency on the repository-owned
+access-async-contracts crate introduces no third-party package or additional
+license obligation. No external source was copied for this extension.
+
+zstd 0.13.4, zstd-safe 7.4.0, and zstd-sys 2.1.2 wrapper license
+-----------------------------------------------------------------
+
+BSD 3-Clause License
+
+Copyright (c) 2026, Alexandre Bury
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Zstandard 1.5.7 bundled C library license
+-----------------------------------------
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook, nor Meta, nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

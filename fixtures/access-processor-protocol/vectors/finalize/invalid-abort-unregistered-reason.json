@@ -1,0 +1,14 @@
+{
+  "message": "finalize",
+  "name": "invalid-abort-unregistered-reason",
+  "description": "Abort reasons are a closed proxy-owned registry.",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "finalize",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "abort",
+    "reason_code": "because"
+  }
+}

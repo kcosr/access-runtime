@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://access-runtime.invalid/processor-jsonl-v1/ready.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "processing_protocol_version", "profile"],
+  "properties": {
+    "type": {"const": "ready"},
+    "processing_protocol_version": {"const": 2},
+    "profile": {"const": "processor_jsonl_v1"}
+  }
+}

@@ -1,0 +1,23 @@
+[advisories]
+ignore = []
+
+[licenses]
+confidence-threshold = 0.93
+allow = ["Apache-2.0", "BSD-3-Clause", "ISC", "MIT", "Unicode-3.0"]
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+# Windows support retains the exact older windows-sys leaf alongside the modern
+# Tokio family until native platform validation can revisit that target graph.
+skip = [
+    { name = "windows-sys", version = "0.52.0" },
+    # Rand, the RustCrypto key generators, and cc's jobserver use this newer
+    # family alongside ring's runtime getrandom 0.2.
+    { name = "getrandom", version = "0.4.3" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

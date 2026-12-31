@@ -1,0 +1,20 @@
+{
+  "message": "shutdown_ack",
+  "name": "counts",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "shutdown_ack",
+    "processing_protocol_version": 2,
+    "operations": {
+      "completed": 12,
+      "cancelled": 1,
+      "pending": 0
+    },
+    "finalizations": {
+      "completed": 3,
+      "cancelled": 0,
+      "pending": 1
+    }
+  }
+}

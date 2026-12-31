@@ -1,0 +1,200 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "authority-explicit-http-h1-absolute",
+      "input": { "ingress_mode": "explicit_http", "http_version": "http11", "method": "other", "request_target": "http://example.test/a", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "http", "authority": "example.test", "host": "example.test", "port": 80 } }
+    },
+    {
+      "id": "authority-explicit-https-h1-absolute",
+      "input": { "ingress_mode": "explicit_https", "http_version": "http11", "method": "other", "request_target": "https://example.test/a", "host_fields": ["example.test:443"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "https", "authority": "example.test", "host": "example.test", "port": 443 } }
+    },
+    {
+      "id": "authority-transparent-http-h1-origin",
+      "input": { "ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/a?x=1", "host_fields": ["example.test:8080"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 8080, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "http", "authority": "example.test:8080", "host": "example.test", "port": 8080 } }
+    },
+    {
+      "id": "authority-connect-inner-h2",
+      "input": { "ingress_mode": "connect_mitm_inner", "http_version": "http2", "method": "other", "request_target": "/a", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["https"], "tls_server_name": "example.test", "destination_port": 443, "outer_connect": { "http_version": "http11", "target": "example.test:443", "host_fields": ["example.test:443"] } },
+      "expected": { "outcome": "accepted", "value": { "scheme": "https", "authority": "example.test", "host": "example.test", "port": 443 } }
+    },
+    {
+      "id": "authority-transparent-https-h2",
+      "input": { "ingress_mode": "transparent_https", "http_version": "http2", "method": "other", "request_target": "/", "host_fields": [], "authority_fields": ["example.test:8443"], "scheme_fields": ["https"], "tls_server_name": "example.test", "destination_port": 8443, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "https", "authority": "example.test:8443", "host": "example.test", "port": 8443 } }
+    },
+    {
+      "id": "authority-h1-missing-host-rejected",
+      "input": { "ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": [], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 80, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "missing_host" }
+    },
+    {
+      "id": "authority-h1-duplicate-host-rejected",
+      "input": { "ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["example.test", "example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 80, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "duplicate_host" }
+    },
+    {
+      "id": "authority-h1-absolute-host-conflict-rejected",
+      "input": { "ingress_mode": "explicit_http", "http_version": "http11", "method": "other", "request_target": "http://a.test/", "host_fields": ["b.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "authority_mismatch" }
+    },
+    {
+      "id": "authority-h2-duplicate-pseudo-authority-rejected",
+      "input": { "ingress_mode": "explicit_http", "http_version": "http2", "method": "other", "request_target": "/", "host_fields": [], "authority_fields": ["a.test", "a.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "duplicate_authority" }
+    },
+    {
+      "id": "authority-h2-host-pseudo-conflict-rejected",
+      "input": { "ingress_mode": "explicit_http", "http_version": "http2", "method": "other", "request_target": "/", "host_fields": ["b.test"], "authority_fields": ["a.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "authority_mismatch" }
+    },
+    {
+      "id": "authority-sni-host-conflict-rejected",
+      "input": { "ingress_mode": "transparent_https", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["a.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": "b.test", "destination_port": 443, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "tls_server_name_mismatch" }
+    },
+    {
+      "id": "authority-connect-outer-inner-conflict-rejected",
+      "input": { "ingress_mode": "connect_mitm_inner", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["inner.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": "outer.test", "destination_port": 443, "outer_connect": { "http_version": "http11", "target": "outer.test:443", "host_fields": ["outer.test:443"] } },
+      "expected": { "outcome": "rejected", "error": "outer_connect_mismatch" }
+    },
+    {
+      "id": "authority-destination-port-conflict-rejected",
+      "input": { "ingress_mode": "transparent_https", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["example.test:8443"], "authority_fields": [], "scheme_fields": [], "tls_server_name": "example.test", "destination_port": 443, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "destination_port_mismatch" }
+    },
+    {
+      "id": "authority-ordinary-connect-rejected",
+      "input": { "ingress_mode": "explicit_http", "http_version": "http11", "method": "connect", "request_target": "http://example.test/", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "connect_method" }
+    },
+    {
+      "id": "authority-outer-connect-h2-rejected",
+      "input": { "ingress_mode": "connect_mitm_inner", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": "example.test", "destination_port": 443, "outer_connect": { "http_version": "http2", "target": "example.test:443", "host_fields": ["example.test:443"] } },
+      "expected": { "outcome": "rejected", "error": "unsupported_connect_version" }
+    },
+    {
+      "id": "authority-origin-http-h1-origin",
+      "input": { "ingress_mode": "origin_http", "http_version": "http11", "method": "other", "request_target": "/a?x=1", "host_fields": ["EXAMPLE.test.:80"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "http", "authority": "example.test", "host": "example.test", "port": 80 } }
+    },
+    {
+      "id": "authority-origin-https-h1-ignores-sni-and-destination",
+      "input": { "ingress_mode": "origin_https", "http_version": "http11", "method": "other", "request_target": "/secure", "host_fields": ["service.test:8443"], "authority_fields": [], "scheme_fields": [], "tls_server_name": "certificate.test", "destination_port": 9443, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "https", "authority": "service.test:8443", "host": "service.test", "port": 8443 } }
+    },
+    {
+      "id": "authority-origin-https-h2-equal-optional-host",
+      "input": { "ingress_mode": "origin_https", "http_version": "http2", "method": "other", "request_target": "/v1", "host_fields": ["SERVICE.test.:443"], "authority_fields": ["service.test"], "scheme_fields": ["https"], "tls_server_name": "other.test", "destination_port": 8443, "outer_connect": null },
+      "expected": { "outcome": "accepted", "value": { "scheme": "https", "authority": "service.test", "host": "service.test", "port": 443 } }
+    },
+    {
+      "id": "authority-origin-h1-http10-rejected",
+      "input": { "ingress_mode": "origin_http", "http_version": "http10", "method": "other", "request_target": "/", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "request_target_form" }
+    },
+    {
+      "id": "authority-origin-h1-absolute-rejected",
+      "input": { "ingress_mode": "origin_http", "http_version": "http11", "method": "other", "request_target": "http://example.test/", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "request_target_form" }
+    },
+    {
+      "id": "authority-origin-h1-missing-host-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": [], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "missing_host" }
+    },
+    {
+      "id": "authority-origin-h1-duplicate-host-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["example.test", "example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "duplicate_host" }
+    },
+    {
+      "id": "authority-origin-h2-scheme-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http2", "method": "other", "request_target": "/", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "scheme_mismatch" }
+    },
+    {
+      "id": "authority-origin-h2-host-conflict-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http2", "method": "other", "request_target": "/", "host_fields": ["other.test"], "authority_fields": ["example.test"], "scheme_fields": ["https"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "authority_mismatch" }
+    },
+    {
+      "id": "authority-origin-h1-invalid-host-rejected",
+      "input": { "ingress_mode": "origin_http", "http_version": "http11", "method": "other", "request_target": "/", "host_fields": ["bad host"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "invalid_authority" }
+    },
+    {
+      "id": "authority-origin-h2-invalid-path-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http2", "method": "other", "request_target": "/a%252Fb", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["https"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "invalid_request_target" }
+    },
+    {
+      "id": "authority-origin-h2-connect-rejected",
+      "input": { "ingress_mode": "origin_https", "http_version": "http2", "method": "connect", "request_target": "/", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["https"], "tls_server_name": null, "destination_port": null, "outer_connect": null },
+      "expected": { "outcome": "rejected", "error": "connect_method" }
+    },
+    {
+      "id": "authority-transparent-http-http11-default-accepted",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 80, "outer_connect": null},
+      "expected": {"outcome": "accepted", "value": {"scheme": "http", "authority": "example.test", "host": "example.test", "port": 80}}
+    },
+    {
+      "id": "authority-transparent-http-http11-nonstandard-accepted",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test:8080"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 8080, "outer_connect": null},
+      "expected": {"outcome": "accepted", "value": {"scheme": "http", "authority": "example.test:8080", "host": "example.test", "port": 8080}}
+    },
+    {
+      "id": "authority-transparent-http-http11-implicit-default-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 8080, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http11-nonstandard-mismatch-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test:8080"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 80, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http11-missing-destination-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": null, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http11-zero-destination-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http11", "method": "other", "request_target": "/api", "host_fields": ["example.test"], "authority_fields": [], "scheme_fields": [], "tls_server_name": null, "destination_port": 0, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http2-default-accepted",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": 80, "outer_connect": null},
+      "expected": {"outcome": "accepted", "value": {"scheme": "http", "authority": "example.test", "host": "example.test", "port": 80}}
+    },
+    {
+      "id": "authority-transparent-http-http2-nonstandard-accepted",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test:8080"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": 8080, "outer_connect": null},
+      "expected": {"outcome": "accepted", "value": {"scheme": "http", "authority": "example.test:8080", "host": "example.test", "port": 8080}}
+    },
+    {
+      "id": "authority-transparent-http-http2-implicit-default-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": 8080, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http2-nonstandard-mismatch-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test:8080"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": 80, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http2-missing-destination-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": null, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    },
+    {
+      "id": "authority-transparent-http-http2-zero-destination-rejected",
+      "input": {"ingress_mode": "transparent_http", "http_version": "http2", "method": "other", "request_target": "/api", "host_fields": [], "authority_fields": ["example.test"], "scheme_fields": ["http"], "tls_server_name": null, "destination_port": 0, "outer_connect": null},
+      "expected": {"outcome": "rejected", "error": "destination_port_mismatch"}
+    }
+  ]
+}

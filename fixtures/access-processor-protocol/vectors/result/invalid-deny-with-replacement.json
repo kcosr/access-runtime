@@ -1,0 +1,36 @@
+{
+  "message": "result",
+  "name": "invalid-deny-with-replacement",
+  "description": "Table 13.1: deny carries no replacement.",
+  "expected": "invalid",
+  "expected_error": "invalid_result",
+  "metadata": {
+    "type": "result",
+    "processing_protocol_version": 2,
+    "event_id": "ev_01",
+    "operation_id": "op_01",
+    "basis_revision": {
+      "unit_id": "unit_01",
+      "number": 2,
+      "revision_token": "8cadf3662fd44afaa5c8d8402b73e167"
+    },
+    "outcome": "effects",
+    "flow": "deny",
+    "coverage": {
+      "status": "complete",
+      "profile": "configured_adapter"
+    },
+    "replacement": {
+      "target": "content",
+      "attachment": "replacement",
+      "representation": "canonical_identity"
+    },
+    "attachments": [
+      {
+        "id": "replacement",
+        "kind": "content",
+        "length": 1
+      }
+    ]
+  }
+}

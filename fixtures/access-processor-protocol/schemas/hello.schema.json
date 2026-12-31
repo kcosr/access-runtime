@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hello.schema.json",
+  "title": "hello",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello"
+    },
+    "processing_protocol_versions": {
+      "const": [
+        2
+      ]
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "family_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "physical_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "class": {
+          "$ref": "common.schema.json#/$defs/sessionClass"
+        }
+      },
+      "required": [
+        "family_id",
+        "physical_id",
+        "class"
+      ],
+      "additionalProperties": false
+    },
+    "caller": {
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "processor_configuration_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "processor_instance_generation": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        }
+      },
+      "required": [
+        "instance_id",
+        "processor_configuration_id",
+        "processor_instance_generation"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "$ref": "common.schema.json#/$defs/sessionLimits"
+    },
+    "required_features": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/feature"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/binding"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "applicability_scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/applicabilityScopeBinding"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "type",
+    "processing_protocol_versions",
+    "session",
+    "caller",
+    "limits",
+    "required_features",
+    "bindings",
+    "applicability_scopes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+  "message": "cancel",
+  "name": "invalid-unregistered-reason",
+  "description": "",
+  "expected": "invalid",
+  "expected_error": "unknown_discriminant",
+  "metadata": {
+    "type": "cancel",
+    "processing_protocol_version": 2,
+    "reason_code": "bored"
+  }
+}

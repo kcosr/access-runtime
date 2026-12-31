@@ -1,0 +1,70 @@
+{
+  "message": "hello",
+  "name": "invalid-server-response-outputs",
+  "description": "Server-direction bindings cannot declare typed outputs.",
+  "expected": "invalid",
+  "expected_error": "invalid_binding",
+  "metadata": {
+    "type": "hello",
+    "processing_protocol_versions": [
+      2
+    ],
+    "session": {
+      "family_id": "family_response_outputs",
+      "physical_id": "session_response_outputs",
+      "class": "active"
+    },
+    "caller": {
+      "instance_id": "proxy-a",
+      "processor_configuration_id": "pcfg-response-outputs",
+      "processor_instance_generation": "pinst-1"
+    },
+    "limits": {
+      "metadata_bytes": 65536,
+      "attachment_count": 32,
+      "attachment_bytes_each": 8388608,
+      "attachment_bytes_total": 16777216,
+      "in_flight": 256,
+      "finalize_in_flight": 0,
+      "in_flight_bytes": 536870912
+    },
+    "required_features": [
+      "cancellation",
+      "graceful_shutdown",
+      "typed_outputs"
+    ],
+    "bindings": [
+      {
+        "id": "server-screen",
+        "operation": "content.process",
+        "events": [
+          "stream.message.server"
+        ],
+        "stages": [
+          "established_stream"
+        ],
+        "selected_headers": [],
+        "allowed": {
+          "flows": [
+            "continue",
+            "deny"
+          ],
+          "outputs": [
+            {
+              "slot": "forbidden_output",
+              "type": "opaque",
+              "sensitive": true,
+              "max_bytes": 128
+            }
+          ],
+          "coverage": "optional"
+        },
+        "profile_selection": {
+          "kind": "exact",
+          "profile": "configured_adapter"
+        }
+      }
+    ],
+    "applicability_scopes": []
+  }
+}

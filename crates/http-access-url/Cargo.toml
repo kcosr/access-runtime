@@ -1,0 +1,21 @@
+[package]
+name = "http-access-url"
+description = "Canonical URL and authority mechanics for HTTP access runtimes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+http-access-types.workspace = true
+idna.workspace = true
+regex.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

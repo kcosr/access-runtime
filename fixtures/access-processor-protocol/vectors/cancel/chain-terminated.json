@@ -1,0 +1,11 @@
+{
+  "message": "cancel",
+  "name": "chain-terminated",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "cancel",
+    "processing_protocol_version": 2,
+    "reason_code": "chain_terminated"
+  }
+}

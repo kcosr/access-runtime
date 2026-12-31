@@ -1,0 +1,109 @@
+{
+  "contract_version": 7,
+  "cases": [
+    {
+      "id": "matched-rule-allow",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 7, "default": "deny", "rules": [{ "rule_id": "allow-0", "ordinal": 0, "decision": "allow" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [],
+      "expected": { "outcome": "terminal", "decision": "allow", "released_effect_rule_id": "allow-0", "provenance": { "policy_generation": 7, "effective_policy": { "kind": "rule", "rule_id": "allow-0", "ordinal": 0 }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "matched-rule-deny",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 7, "default": "allow", "rules": [{ "rule_id": "deny-0", "ordinal": 0, "decision": "deny" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [],
+      "expected": { "outcome": "terminal", "decision": "deny", "released_effect_rule_id": null, "provenance": { "policy_generation": 7, "effective_policy": { "kind": "rule", "rule_id": "deny-0", "ordinal": 0 }, "reason_category": "policy", "reason_code": 1 } }
+    },
+    {
+      "id": "unmatched-allow-default",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 8, "default": "allow", "rules": [{ "rule_id": "deny-0", "ordinal": 0, "decision": "deny" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [],
+      "provider_steps": [],
+      "expected": { "outcome": "terminal", "decision": "allow", "released_effect_rule_id": null, "provenance": { "policy_generation": 8, "effective_policy": { "kind": "default" }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "unmatched-deny-default",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 8, "default": "deny", "rules": [{ "rule_id": "allow-0", "ordinal": 0, "decision": "allow" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [],
+      "provider_steps": [],
+      "expected": { "outcome": "terminal", "decision": "deny", "released_effect_rule_id": null, "provenance": { "policy_generation": 8, "effective_policy": { "kind": "default" }, "reason_category": "policy", "reason_code": 1 } }
+    },
+    {
+      "id": "delegate-awaits-provider",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 9, "default": "deny", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [],
+      "expected": { "outcome": "delegate", "rule_id": "delegate-0", "ordinal": 0, "provenance": { "policy_generation": 9, "effective_policy": { "kind": "rule", "rule_id": "delegate-0", "ordinal": 0 }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "provider-allows-delegate",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 9, "default": "deny", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "allow" }],
+      "expected": { "outcome": "terminal", "decision": "allow", "released_effect_rule_id": "delegate-0", "provenance": { "policy_generation": 9, "effective_policy": { "kind": "rule", "rule_id": "delegate-0", "ordinal": 0 }, "reason_category": "provider", "reason_code": 0 } }
+    },
+    {
+      "id": "provider-denies-delegate",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 9, "default": "allow", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "deny" }],
+      "expected": { "outcome": "terminal", "decision": "deny", "released_effect_rule_id": null, "provenance": { "policy_generation": 9, "effective_policy": { "kind": "rule", "rule_id": "delegate-0", "ordinal": 0 }, "reason_category": "provider", "reason_code": 1 } }
+    },
+    {
+      "id": "pass-resumes-at-later-allow",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 10, "default": "deny", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }, { "rule_id": "allow-1", "ordinal": 1, "decision": "allow" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0, 1],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "pass" }],
+      "expected": { "outcome": "terminal", "decision": "allow", "released_effect_rule_id": "allow-1", "provenance": { "policy_generation": 10, "effective_policy": { "kind": "rule", "rule_id": "allow-1", "ordinal": 1 }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "pass-reaches-deny-default",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 10, "default": "deny", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "pass" }],
+      "expected": { "outcome": "terminal", "decision": "deny", "released_effect_rule_id": null, "provenance": { "policy_generation": 10, "effective_policy": { "kind": "default" }, "reason_category": "policy", "reason_code": 1 } }
+    },
+    {
+      "id": "pass-reaches-allow-default",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 10, "default": "allow", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "pass" }],
+      "expected": { "outcome": "terminal", "decision": "allow", "released_effect_rule_id": null, "provenance": { "policy_generation": 10, "effective_policy": { "kind": "default" }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "pass-reaches-next-delegate",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 11, "default": "deny", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }, { "rule_id": "delegate-1", "ordinal": 1, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0, 1],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-a", "disposition": "pass" }],
+      "expected": { "outcome": "delegate", "rule_id": "delegate-1", "ordinal": 1, "provenance": { "policy_generation": 11, "effective_policy": { "kind": "rule", "rule_id": "delegate-1", "ordinal": 1 }, "reason_category": "policy", "reason_code": 0 } }
+    },
+    {
+      "id": "changed-binding-fails-closed",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 12, "default": "allow", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-a", "request_binding": "request-b", "disposition": "allow" }],
+      "expected": { "outcome": "rejected", "error": "input_binding_mismatch" }
+    },
+    {
+      "id": "foreign-snapshot-fails-closed",
+      "snapshot": { "identity": "snapshot-a", "policy_generation": 12, "default": "allow", "rules": [{ "rule_id": "delegate-0", "ordinal": 0, "decision": "delegate" }] },
+      "request_binding": "request-a",
+      "matching_rule_ordinals": [0],
+      "provider_steps": [{ "rule_ordinal": 0, "snapshot_identity": "snapshot-b", "request_binding": "request-a", "disposition": "pass" }],
+      "expected": { "outcome": "rejected", "error": "foreign_snapshot" }
+    }
+  ]
+}

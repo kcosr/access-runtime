@@ -1,0 +1,14 @@
+{
+  "message": "finalize_ack",
+  "name": "invalid-state-for-action",
+  "description": "A commit cannot be answered with aborted; commit after abort reports conflict.",
+  "expected": "invalid",
+  "expected_error": "invalid_finalization",
+  "metadata": {
+    "type": "finalize_ack",
+    "processing_protocol_version": 2,
+    "operation_id": "op_usage_01",
+    "action": "commit",
+    "state": "aborted"
+  }
+}

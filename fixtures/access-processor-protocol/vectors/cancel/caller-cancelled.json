@@ -1,0 +1,11 @@
+{
+  "message": "cancel",
+  "name": "caller-cancelled",
+  "description": "",
+  "expected": "valid",
+  "metadata": {
+    "type": "cancel",
+    "processing_protocol_version": 2,
+    "reason_code": "caller_cancelled"
+  }
+}
