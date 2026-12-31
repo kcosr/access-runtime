@@ -11,7 +11,7 @@ publish.workspace = true
 [dependencies]
 access-async-contracts.workspace = true
 access-flow.workspace = true
-access-flow-relay = { path = "../access-flow-relay", version = "=0.4.1" }
+access-flow-relay = { path = "../access-flow-relay", version = "=0.4.2" }
 access-tls-trust.workspace = true
 idna.workspace = true
 rustls.workspace = true

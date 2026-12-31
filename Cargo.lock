@@ -4,15 +4,15 @@ version = 4
 
 [[package]]
 name = "access-async-contracts"
-version = "0.4.1"
+version = "0.4.2"
 
 [[package]]
 name = "access-execution-context"
-version = "0.4.1"
+version = "0.4.2"
 
 [[package]]
 name = "access-flow"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-execution-context",
@@ -23,7 +23,7 @@ dependencies = [
 
 [[package]]
 name = "access-flow-conformance"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-execution-context",
@@ -41,7 +41,7 @@ dependencies = [
 
 [[package]]
 name = "access-flow-relay"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-execution-context",
@@ -53,7 +53,7 @@ dependencies = [
 
 [[package]]
 name = "access-flow-tls"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-flow",
@@ -75,7 +75,7 @@ dependencies = [
 
 [[package]]
 name = "access-flow-unix"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-flow",
@@ -87,7 +87,7 @@ dependencies = [
 
 [[package]]
 name = "access-identity"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "hmac",
@@ -100,7 +100,7 @@ dependencies = [
 
 [[package]]
 name = "access-processor-conformance"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-processor-protocol",
@@ -115,7 +115,7 @@ dependencies = [
 
 [[package]]
 name = "access-processor-protocol"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-execution-context",
  "access-identity",
@@ -127,7 +127,7 @@ dependencies = [
 
 [[package]]
 name = "access-processor-sdk"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-processor-protocol",
@@ -139,7 +139,7 @@ dependencies = [
 
 [[package]]
 name = "access-rpc-framing"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "tokio",
@@ -148,7 +148,7 @@ dependencies = [
 
 [[package]]
 name = "access-rpc-session"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "tokio",
  "zeroize",
@@ -156,7 +156,7 @@ dependencies = [
 
 [[package]]
 name = "access-tls-trust"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-tls-trust-windows",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "access-tls-trust-windows"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "windows-sys 0.61.2",
 ]
@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "credential-core"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "base64",
  "bytes",
@@ -637,7 +637,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-conformance"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-execution-context",
@@ -650,7 +650,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-mitm"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "base64",
  "http-access-types",
@@ -672,7 +672,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-policy-acl"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-execution-context",
  "access-identity",
@@ -684,7 +684,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-redaction"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "http-access-conformance",
  "http-access-types",
@@ -695,7 +695,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-runtime"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-async-contracts",
  "access-execution-context",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-types"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "access-execution-context",
  "access-identity",
@@ -750,7 +750,7 @@ dependencies = [
 
 [[package]]
 name = "http-access-url"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "http-access-types",
  "idna",
@@ -1080,7 +1080,7 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pipeline-ownership-check"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "proc-macro2",
  "quote",
